@@ -1,0 +1,3761 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2b1e16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Defter - ERTÜRK BİLGİSAYAR</title>
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf9;
+  --surface-2: #efe7d8;
+  --header: #2b1e16;
+  --header-text: #fdf8ef;
+  --accent: #c58b3c;
+  --accent-soft: #f3e4cc;
+  --text: #241912;
+  --muted: #746458;
+  --border: #e4dac9;
+  --green: #16794c;
+  --green-bg: #e7f6ee;
+  --red: #be2e2e;
+  --red-bg: #fdecec;
+  --blue: #235ea8;
+  --blue-bg: #eaf2fc;
+  --radius: 11px;
+  --shadow: 0 1px 6px rgba(43, 30, 22, 0.05);
+  --tile-gap: 6px;
+  --tile-radius: 11px;
+  --tile-aspect: 0.92;
+  --tile-font-scale: 1;
+}
+
+body.theme-dark {
+  --bg: #121417;
+  --surface: #1b1f24;
+  --surface-2: #242a31;
+  --header: #0d1013;
+  --header-text: #f3f6fa;
+  --accent: #d89b44;
+  --accent-soft: #2e261b;
+  --text: #eef2f6;
+  --muted: #9aa4b2;
+  --border: #2c333c;
+  --green: #38c172;
+  --green-bg: #152d21;
+  --red: #f16363;
+  --red-bg: #32191c;
+  --blue: #58a6ff;
+  --blue-bg: #162436;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+body.theme-ocean {
+  --bg: #eef4f9;
+  --surface: #ffffff;
+  --surface-2: #e1ecf5;
+  --header: #102a43;
+  --header-text: #f0f6fc;
+  --accent: #2b7de9;
+  --accent-soft: #dcebfa;
+  --text: #102a43;
+  --muted: #5a7184;
+  --border: #cfdceb;
+}
+
+body.theme-forest {
+  --bg: #eff5f0;
+  --surface: #ffffff;
+  --surface-2: #e1ece3;
+  --header: #183628;
+  --header-text: #f1f8f3;
+  --accent: #2e8b57;
+  --accent-soft: #d9f0e2;
+  --text: #162e22;
+  --muted: #567062;
+  --border: #cde0d3;
+}
+
+body.theme-bordo {
+  --bg: #f9f1f2;
+  --surface: #ffffff;
+  --surface-2: #f1e1e4;
+  --header: #4a1520;
+  --header-text: #fff5f6;
+  --accent: #b8334a;
+  --accent-soft: #f7dce1;
+  --text: #331018;
+  --muted: #7a525b;
+  --border: #e6cfd4;
+}
+
+body.theme-lavender {
+  --bg: #f4f1fa;
+  --surface: #ffffff;
+  --surface-2: #e9e2f6;
+  --header: #2d1e4f;
+  --header-text: #f7f4ff;
+  --accent: #7b52c9;
+  --accent-soft: #e6dcf9;
+  --text: #24173f;
+  --muted: #675a82;
+  --border: #dad0ee;
+}
+
+body.theme-gold {
+  --bg: #faf6eb;
+  --surface: #fffdf7;
+  --surface-2: #f2e8cf;
+  --header: #3d2e14;
+  --header-text: #fff9ea;
+  --accent: #b8860b;
+  --accent-soft: #f5e6bc;
+  --text: #2e220d;
+  --muted: #786643;
+  --border: #e6d7b3;
+}
+
+body.theme-slate {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --surface-2: #e0e5ec;
+  --header: #1e293b;
+  --header-text: #f8fafc;
+  --accent: #475569;
+  --accent-soft: #dbe3ec;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; }
+
+.app-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 22px;
+  position: relative;
+}
+
+/* Slim Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header);
+  color: var(--header-text);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.16);
+  border-bottom: 1.5px solid var(--accent);
+}
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.back-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  color: var(--header-text);
+  font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-badge {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  border: 1.5px solid var(--accent);
+  background: rgba(197,139,60,0.16);
+  color: #f3c87b;
+  font-weight: 800;
+  font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.4px;
+}
+.brand-meta { min-width: 0; cursor: pointer; }
+.brand-title {
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.2px;
+}
+.brand-sub {
+  font-size: 10px;
+  opacity: 0.76;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.icon-btn {
+  width: 29px; height: 29px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: var(--header-text);
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.12s, background 0.15s;
+}
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn.mic-active {
+  background: #e13c3c;
+  border-color: #ff9c9c;
+  animation: pulseMic 1s infinite;
+}
+@keyframes pulseMic {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225,60,60,0.65); }
+  50% { box-shadow: 0 0 0 7px rgba(225,60,60,0); }
+}
+
+/* Quick Voice/Command Bar */
+.quick-cmd-bar {
+  display: none;
+  background: var(--header);
+  padding: 0 10px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.quick-cmd-bar.open { display: block; }
+.quick-cmd-row { display: flex; gap: 5px; align-items: center; }
+.quick-cmd-input {
+  flex: 1;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  outline: none;
+}
+.quick-cmd-send {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.quick-cmd-close {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.quick-cmd-status {
+  color: #f3c87b;
+  font-size: 10.5px;
+  margin-top: 4px;
+  padding-left: 8px;
+  min-height: 13px;
+}
+
+/* Main Container */
+.page { padding: 5px 8px 16px; }
+
+/* Slim Clock Carousel */
+.clock-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 6px 8px;
+  box-shadow: var(--shadow);
+  margin-bottom: 6px;
+  overflow: hidden;
+  transition: background 0.25s, color 0.25s;
+}
+.clock-card.style-lcd {
+  background: linear-gradient(180deg, #d7dce0, #c4cbd1);
+  border-color: #9ba5ad;
+  color: #1c2429;
+}
+.clock-card.style-dark, .clock-card.style-flip, .clock-card.style-neon, .clock-card.style-gold {
+  background: linear-gradient(145deg, #171a1f, #0d0f12);
+  border-color: #2f3540;
+  color: #f3f6fa;
+}
+.clock-card.style-weather {
+  background: linear-gradient(135deg, #215994, #498fd4);
+  border-color: #3b7fc4;
+  color: #ffffff;
+}
+.clock-card.style-market {
+  background: linear-gradient(135deg, #16261f, #223d31);
+  border-color: #2f5946;
+  color: #e9fff3;
+}
+.clock-card.style-pulse {
+  background: linear-gradient(135deg, #33181e, #522029);
+  border-color: #70303c;
+  color: #fff0f2;
+}
+.clock-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 54px;
+}
+.clock-nav {
+  width: 26px; height: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(128,128,128,0.28);
+  background: rgba(128,128,128,0.14);
+  color: inherit;
+  font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.clock-body {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+  cursor: pointer;
+}
+.clock-label {
+  font-size: 9px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-top: 2px;
+  font-weight: 700;
+}
+.clock-footer {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(128,128,128,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+}
+.usd-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(128,128,128,0.15);
+  border: 1px solid rgba(128,128,128,0.26);
+  font-size: 11px;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Specific Clock Styles */
+.lcd-frame {
+  display: inline-block;
+  background: #b9c5b4;
+  border: 2px solid #7d878f;
+  border-radius: 8px;
+  padding: 3px 11px 2px;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.2);
+  position: relative;
+}
+.lcd-digits-wrap {
+  position: relative;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  line-height: 1.05;
+}
+.lcd-ghost { color: rgba(20, 32, 24, 0.11); user-select: none; }
+.lcd-real { position: absolute; inset: 0; color: #132117; }
+.lcd-sub {
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #1f3325;
+  letter-spacing: 0.8px;
+  margin-top: 1px;
+}
+.flip-row { display: inline-flex; align-items: center; gap: 4px; }
+.flip-box {
+  background: #23272f;
+  border: 1px solid #3c4350;
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-size: 20px;
+  font-weight: 800;
+  font-family: monospace;
+  color: #fff;
+  position: relative;
+}
+.flip-box::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: rgba(0,0,0,0.55);
+}
+.neon-time {
+  font-family: monospace;
+  font-size: 23px;
+  font-weight: 900;
+  color: #5ef2ff;
+  text-shadow: 0 0 8px rgba(94,242,255,0.75);
+  letter-spacing: 1.5px;
+}
+.gold-time {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f4d078;
+  letter-spacing: 1.5px;
+}
+.heartbeat-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #ff5c72;
+  margin-right: 5px;
+  animation: beat 1.2s infinite;
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.65; }
+}
+
+/* Currency Toggle */
+.seg-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 2px;
+  margin-bottom: 5px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 11.5px;
+  padding: 5px 4px;
+  border-radius: 7px;
+  transition: all 0.16s;
+}
+.seg-btn.active {
+  background: var(--header);
+  color: var(--header-text);
+}
+
+/* Quick Action Pills */
+.quick-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.q-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4.5px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.q-pill.borc { border-color: #d97a7a; color: var(--red); }
+.q-pill.tahsilat { border-color: #5bb584; color: var(--green); }
+.q-pill.masraf { border-color: #d4a66a; color: #8c5c19; }
+body.theme-dark .q-pill.masraf { color: #f0be73; }
+
+/* Slim Dark Summary Strip */
+.hero-summary {
+  background: var(--header);
+  color: var(--header-text);
+  border-radius: 9px;
+  padding: 5px 9px;
+  text-align: center;
+  margin-bottom: 5px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.hero-summary-title { font-size: 13px; font-weight: 800; margin-bottom: 1px; }
+.hero-summary-sub { font-size: 11px; font-weight: 700; opacity: 0.92; }
+.c-green { color: #4ce08a; }
+.c-red { color: #ff7c7c; }
+.t-green { color: var(--green); }
+.t-red { color: var(--red); }
+
+/* 3x3 True Square Grid (Never Squashed!) */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--tile-gap);
+  width: 100%;
+  margin: 0 0 7px;
+}
+.menu-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--tile-radius);
+  aspect-ratio: 1 / var(--tile-aspect);
+  padding: 5px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s, border-color 0.15s;
+  min-width: 0;
+  overflow: hidden;
+}
+.menu-tile:active { transform: scale(0.96); border-color: var(--accent); }
+.tile-icon {
+  font-size: calc(20px * var(--tile-font-scale));
+  line-height: 1.05;
+  margin-bottom: 3px;
+}
+.tile-title {
+  font-size: calc(11.2px * var(--tile-font-scale));
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tile-sub {
+  font-size: calc(9.5px * var(--tile-font-scale));
+  color: var(--muted);
+  margin-top: 2px;
+  font-weight: 600;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Slim Cards & Lists */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 10px;
+  box-shadow: var(--shadow);
+  margin-bottom: 7px;
+}
+.card-title {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 12.5px;
+  border-bottom: 1px dashed var(--border);
+}
+.kv-row:last-child { border-bottom: none; }
+.kv-val { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Slim Buttons */
+.btn-row { display: flex; gap: 5px; margin-bottom: 5px; flex-wrap: wrap; }
+.btn {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.btn-primary { background: var(--header); color: var(--header-text); border-color: var(--header); }
+.btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+.btn-red { background: var(--red); color: #fff; border-color: var(--red); }
+.btn-sm {
+  flex: none;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  border-radius: 7px;
+}
+.btn-xs {
+  flex: none;
+  padding: 2px 6px;
+  font-size: 10px;
+  border-radius: 5px;
+}
+
+/* Slim Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+}
+.b-green { background: var(--green-bg); color: var(--green); }
+.b-red { background: var(--red-bg); color: var(--red); }
+.b-blue { background: var(--blue-bg); color: var(--blue); }
+.b-amber { background: var(--accent-soft); color: #8c5c19; }
+body.theme-dark .b-amber { color: #f4c678; }
+
+/* Slim List Item Cards (Customer-First, Compact) */
+.item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  box-shadow: var(--shadow);
+}
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.item-main { min-width: 0; flex: 1; }
+.item-customer {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.item-meta {
+  font-size: 10.3px;
+  color: var(--muted);
+  margin-top: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.item-amount {
+  font-size: 12.5px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+.item-bottom {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 10.2px;
+  color: var(--muted);
+}
+
+/* Slim Inputs & Search */
+.field { margin-bottom: 7px; position: relative; }
+.field label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 3px;
+}
+.input, select.input, textarea.input {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 12.5px;
+  outline: none;
+}
+.input:focus { border-color: var(--accent); background: var(--surface); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+
+/* Custom Searchable Stock Dropdown */
+.stock-dropdown-wrap { position: relative; }
+.stock-dropdown {
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  margin-top: 3px;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.16);
+  max-height: 190px;
+  overflow-y: auto;
+  z-index: 90;
+  display: none;
+}
+.stock-dropdown.open { display: block; }
+.stock-opt {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.stock-opt:last-child { border-bottom: none; }
+.stock-opt:hover, .stock-opt:active { background: var(--accent-soft); }
+.stock-opt-name { font-weight: 800; font-size: 12.5px; color: var(--text); }
+.stock-opt-sub { font-size: 10.5px; color: var(--muted); }
+.stock-opt-price { font-weight: 800; font-size: 12px; color: var(--green); white-space: nowrap; }
+
+/* KDV Box */
+.kdv-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 7px 9px;
+  margin-bottom: 8px;
+}
+.kdv-check-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.kdv-check-row input[type="checkbox"] {
+  width: 16px; height: 16px;
+  accent-color: var(--header);
+}
+.kdv-controls {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+/* Filter Chips */
+.chip-row {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+}
+.chip {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.chip.active {
+  background: var(--header);
+  color: var(--header-text);
+  border-color: var(--header);
+}
+
+/* Modal & Bottom Sheet */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 12, 9, 0.6);
+  z-index: 100;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 8px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-backdrop.center { align-items: center; }
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 15px;
+  padding: 13px;
+  box-shadow: 0 10px 34px rgba(0,0,0,0.32);
+  border: 1px solid var(--border);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.modal-title { font-size: 14.5px; font-weight: 900; }
+.modal-x {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Ekstre 3-Box Summary */
+.ekstre-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin: 8px 0;
+}
+.ekstre-stat {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 4px;
+  text-align: center;
+}
+.ekstre-stat-lbl { font-size: 9.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.ekstre-stat-val { font-size: 12.5px; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.ekstre-actions-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.ekstre-act-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 2px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.ekstre-act-btn span:first-child { font-size: 14px; }
+
+/* A4 Preview Sheet */
+.a4-paper {
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 1px solid #d4d4d4;
+  border-radius: 9px;
+  padding: 14px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+.a4-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #2b1e16;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.a4-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 11px;
+}
+.a4-table th {
+  background: #2b1e16;
+  color: #fff;
+  padding: 5px 6px;
+  text-align: left;
+  font-size: 10.5px;
+}
+.a4-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #e5e5e5;
+}
+.a4-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* AI Assistant Chat */
+.ai-messages {
+  max-height: 42vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding-right: 2px;
+}
+.ai-msg {
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.38;
+  max-width: 92%;
+  white-space: pre-wrap;
+}
+.ai-msg.user { align-self: flex-end; background: var(--header); color: var(--header-text); }
+.ai-msg.bot { align-self: flex-start; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.ai-confirm-card {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+  padding: 8px;
+  margin-top: 5px;
+}
+
+/* Toast with Undo */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%) translateY(90px);
+  background: #1f1712;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 200;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.32);
+  transition: transform 0.22s ease;
+  max-width: 92vw;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast-undo {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-weight: 800;
+  font-size: 11px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 20px 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 11px;
+}
+
+/* Print Styling */
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+  html, body { background: #fff !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+  body > *:not(#printArea) { display: none !important; }
+  #printArea {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #printArea .a4-paper {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+  }
+  #printArea .a4-table th, #printArea .a4-table td { padding: 3.5px 5px !important; font-size: 10px !important; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell" id="appRoot">
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="brand-left">
+      <button class="back-btn" id="btnBack" style="display:none" onclick="App.goHome()" aria-label="Geri">←</button>
+      <div class="logo-badge" id="hdrLogo" onclick="App.openFirmModal()">EB</div>
+      <div class="brand-meta" onclick="App.onHeaderTitleClick()">
+        <div class="brand-title" id="hdrTitle">ERTÜRK BİLGİSAYAR ▾</div>
+        <div class="brand-sub" id="hdrSub">erturkbilgisayar.com.tr</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btnQuickMic" onclick="App.triggerQuickMic()" title="Tek Dokunuşla Sesli Komut">🎤</button>
+      <button class="icon-btn" onclick="App.openAiModal()" title="Yapay Zeka Asistanı">🤖</button>
+      <button class="icon-btn" onclick="App.quickBackup()" title="Tek Tıkla Tarih-Saat Yedek">💾</button>
+      <button class="icon-btn" onclick="App.cycleTheme()" title="Tema Değiştir">🎨</button>
+      <button class="icon-btn" onclick="App.navigate('settings')" title="Ayarlar">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Single-Tap Quick Voice / Command Bar -->
+  <div class="quick-cmd-bar" id="quickCmdBar">
+    <div class="quick-cmd-row">
+      <input type="text" class="quick-cmd-input" id="quickCmdInput" placeholder="Konuş veya yaz... (örn: SP Gıda 5000 tahsilat)" onkeydown="if(event.key==='Enter') App.submitQuickCmd()">
+      <button class="quick-cmd-send" onclick="App.submitQuickCmd()" title="Gönder">➤</button>
+      <button class="quick-cmd-close" onclick="App.closeQuickCmd()" title="Kapat">✕</button>
+    </div>
+    <div class="quick-cmd-status" id="quickCmdStatus"></div>
+  </div>
+
+  <!-- Main Dynamic View -->
+  <main class="page" id="mainView"></main>
+</div>
+
+<!-- Universal Modal -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) App.closeModal()">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<!-- Print Container -->
+<div id="printArea" style="display:none"></div>
+
+<!-- Toast -->
+<div class="toast" id="toastBox">
+  <span id="toastText"></span>
+  <button class="toast-undo" id="toastUndoBtn" style="display:none" onclick="App.performUndo()">Geri Al</button>
+</div>
+
+<script>
+window.onerror = function(msg, src, line) {
+  var root = document.getElementById('mainView');
+  if (root) {
+    root.innerHTML = '<div class="card" style="border-color:#be2e2e"><h3 style="color:#be2e2e;margin-top:0">Uygulama Kurtarma Modu</h3><p style="font-size:13px">' + String(msg) + ' (Satır ' + line + ')</p><button class="btn btn-primary" onclick="location.reload()">Yenile</button></div>';
+  }
+  return false;
+};
+
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'defter_erturk_v5_clean';
+  const THEMES = ['cream', 'dark', 'ocean', 'forest', 'bordo', 'lavender', 'gold', 'slate'];
+  const THEME_LABELS = {
+    cream: 'Krem Defter', dark: 'Gece Siyah', ocean: 'Okyanus Mavi', forest: 'Orman Yeşil',
+    bordo: 'Bordo Klasik', lavender: 'Lavanta Mor', gold: 'Altın Kum', slate: 'Antrasit Gri'
+  };
+  const CLOCK_NAMES = [
+    '1. Defter Teması',
+    '2. Eski Zaman Gri LCD',
+    '3. Canlı Hava Durumu',
+    '4. Canlı Piyasa Panosu',
+    '5. Günlük Kasa Nabzı',
+    '6. 3D Flip Masa Saati',
+    '7. İsviçre İstasyon',
+    '8. Neon Siber Saat',
+    '9. Altın Lüks Kadran'
+  ];
+
+  function uid(prefix) {
+    return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+  }
+
+  function todayISO() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function nowTimeStr() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  }
+
+  function fmtDateTR(iso) {
+    if (!iso) return '';
+    const p = iso.split('-');
+    if (p.length !== 3) return iso;
+    return `${p[2]}.${p[1]}.${p[0]}`;
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function createSeedFirm() {
+    const c1 = 'cust_spgida';
+    const c2 = 'cust_tedarikci';
+    return {
+      id: 'firm_erturk',
+      name: 'ERTÜRK BİLGİSAYAR',
+      short: 'EB',
+      sub: 'erturkbilgisayar.com.tr',
+      phone: '0532 000 00 00',
+      address: 'Şehitkamil / Gaziantep',
+      customers: [
+        { id: c1, name: 'SP GIDA', phone: '0532 111 22 33', note: 'Kurumsal müşteri', currency: 'TRY' },
+        { id: c2, name: 'Tedarikçi Bilgisayar A.Ş.', phone: '0342 222 33 44', note: 'Donanım tedarikçisi', currency: 'TRY' }
+      ],
+      products: [
+        { id: 'prd_1', name: 'MF455 Yazıcı', stock: 3, price: 27500, currency: 'TRY', kdvEnabled: false, kdvMode: 'dahil', kdvRate: 20 },
+        { id: 'prd_2', name: '259X Toner', stock: 12, price: 750, currency: 'TRY', kdvEnabled: false, kdvMode: 'dahil', kdvRate: 20 }
+      ],
+      transactions: [
+        { id: 'tx_1', customerId: c1, type: 'borc', amount: 27500, currency: 'TRY', date: '2026-12-15', time: '14:20', desc: 'SF-2026-001 • MF455 Yazıcı', docNo: 'SF-2026-001' },
+        { id: 'tx_2', customerId: c1, type: 'tahsilat', amount: 10000, currency: 'TRY', date: '2026-12-17', time: '11:10', desc: 'Havale tahsilat' },
+        { id: 'tx_3', customerId: c1, type: 'borc', amount: 1500, currency: 'TRY', date: '2026-12-19', time: '10:30', desc: '2 adet 259X toner' }
+      ],
+      cash: [
+        { id: 'cs_1', type: 'in', amount: 10000, currency: 'TRY', category: 'Tahsilat', customerId: c1, customerName: 'SP GIDA', desc: 'Havale tahsilat', date: '2026-12-17', time: '11:10' },
+        { id: 'cs_2', type: 'out', amount: 250, currency: 'TRY', category: 'Kargo / Nakliye', customerId: '', customerName: 'Kargo / Nakliye', desc: 'Yazıcı kargo ücreti', date: '2026-12-19', time: '16:00' }
+      ],
+      invoices: [
+        {
+          id: 'inv_1', kind: 'satis', no: 'SF-2026-001', customerId: c1, customerName: 'SP GIDA',
+          date: '2026-12-15', currency: 'TRY',
+          items: [{ name: 'MF455 Yazıcı', qty: 1, price: 27500 }],
+          kdvEnabled: true, kdvMode: 'dahil', kdvRate: 20, kdvAmount: 4583.33, subtotal: 22916.67, total: 27500
+        },
+        {
+          id: 'inv_2', kind: 'alis', no: 'AF-2026-001', customerId: c2, customerName: 'Tedarikçi Bilgisayar A.Ş.',
+          date: '2026-12-14', currency: 'TRY',
+          items: [{ name: '259X Toner', qty: 6, price: 750 }],
+          kdvEnabled: true, kdvMode: 'dahil', kdvRate: 20, kdvAmount: 750, subtotal: 3750, total: 4500
+        }
+      ],
+      quotes: [],
+      notes: [
+        { id: 'nt_1', date: '2026-12-20', customerId: c1, text: 'SP GIDA kalan bakiye aranacak', done: false }
+      ]
+    };
+  }
+
+  function defaultState() {
+    return {
+      activeFirmId: 'firm_erturk',
+      currency: 'TRY',
+      theme: 'cream',
+      clockIndex: 1, // 2. Eski Zaman Gri LCD varsayılan
+      tileScale: 96, // Tam kare ölçeği (%75-%135)
+      tileFontScale: 100, // Kutu içi yazı & ikon (%85-%135)
+      v6SlimApplied: true,
+      usdRate: 51.39,
+      defaultKdvRate: 20,
+      geminiApiKey: '',
+      geminiModel: 'gemini-3-flash-preview',
+      aiVoiceEnabled: true,
+      backupFolderName: 'DefterYedek',
+      aiHistory: [
+        { role: 'bot', text: 'Merhaba! "SP Gıda 5000 tahsilat", "SP Gıda 1500 borç yaz" veya "250 TL kargo masrafı" gibi komutları yazabilir ya da konuşabilirsin.' }
+      ],
+      firms: [createSeedFirm()]
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      const def = defaultState();
+      const merged = Object.assign(def, parsed);
+      if (!Array.isArray(merged.firms) || !merged.firms.length) merged.firms = [createSeedFirm()];
+      if (!merged.firms.some(f => f.id === merged.activeFirmId)) merged.activeFirmId = merged.firms[0].id;
+      if (!parsed.v6SlimApplied) { merged.tileScale = 100; merged.tileFontScale = 100; merged.v6SlimApplied = true; }
+      if (typeof merged.aiVoiceEnabled === 'undefined') merged.aiVoiceEnabled = true;
+      if (!merged.backupFolderName) merged.backupFolderName = 'DefterYedek';
+      return merged;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  let currentView = 'home';
+  let activeCustomerId = null;
+  let searchQuery = '';
+  let stockSearchQuery = '';
+  let ekstreSearch = '';
+  let ekstreFrom = '';
+  let ekstreTo = '';
+  let movFilter = 'all';
+  let movFrom = '';
+  let movTo = '';
+  let movCustomer = 'all';
+  let movType = 'all';
+  let movSearch = '';
+  let pickedDirHandle = null;
+  let noteCustomerFilter = 'all';
+  let cartState = { mode: 'satis', items: [], kdvEnabled: false, kdvMode: 'dahil', kdvRate: 20 };
+  let undoPayload = null;
+  let toastTimer = null;
+  let recognition = null;
+  let isListening = false;
+  let pendingAiAction = null;
+
+  // IndexedDB persistence for chosen backup folder (pick once, always save there)
+  const BackupDirStore = {
+    dbName: 'defter_backup_dir_db',
+    storeName: 'handles',
+    open() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB yok'));
+        const req = indexedDB.open(this.dbName, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(this.storeName)) db.createObjectStore(this.storeName);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    },
+    async save(handle) {
+      const db = await this.open();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(this.storeName, 'readwrite');
+        tx.objectStore(this.storeName).put(handle, 'dir');
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    },
+    async load() {
+      const db = await this.open();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(this.storeName, 'readonly');
+        const req = tx.objectStore(this.storeName).get('dir');
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    },
+    async clear() {
+      const db = await this.open();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(this.storeName, 'readwrite');
+        tx.objectStore(this.storeName).delete('dir');
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+  };
+
+  async function restoreSavedBackupDir() {
+    try {
+      const h = await BackupDirStore.load();
+      if (h) {
+        pickedDirHandle = h;
+        if (currentView === 'settings') render();
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function firm() {
+    return state.firms.find(f => f.id === state.activeFirmId) || state.firms[0];
+  }
+
+  function curSym(cur) {
+    return (cur || state.currency) === 'USD' ? '$' : '₺';
+  }
+
+  function fmtMoney(n, cur) {
+    const val = Number(n) || 0;
+    const sym = curSym(cur);
+    return sym + val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function applyThemeAndScale() {
+    document.body.className = state.theme === 'cream' ? '' : ('theme-' + state.theme);
+    const sc = Math.max(75, Math.min(135, Number(state.tileScale) || 100));
+    const fsc = Math.max(85, Math.min(135, Number(state.tileFontScale) || 100));
+    // Grid stays 100% flush with page edges; aspect ratio & gap scale smoothly
+    const aspect = (0.72 + ((sc - 75) / 60) * 0.34).toFixed(3);
+    const gapPx = Math.max(2, Math.round(9 - ((sc - 75) / 60) * 7));
+    const radPx = Math.max(8, Math.round(13 - ((sc - 75) / 60) * 4));
+    document.documentElement.style.setProperty('--tile-aspect', aspect);
+    document.documentElement.style.setProperty('--tile-gap', gapPx + 'px');
+    document.documentElement.style.setProperty('--tile-radius', radPx + 'px');
+    document.documentElement.style.setProperty('--tile-font-scale', (fsc / 100).toFixed(3));
+  }
+
+  function showToast(msg, undoFn) {
+    const box = document.getElementById('toastBox');
+    const txt = document.getElementById('toastText');
+    const btn = document.getElementById('toastUndoBtn');
+    txt.textContent = msg;
+    if (typeof undoFn === 'function') {
+      undoPayload = undoFn;
+      btn.style.display = 'inline-block';
+    } else {
+      undoPayload = null;
+      btn.style.display = 'none';
+    }
+    box.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      box.classList.remove('show');
+      undoPayload = null;
+    }, undoFn ? 6000 : 2800);
+  }
+
+  // Calculations
+  function getCustomerBalance(customerId, cur) {
+    const c = cur || state.currency;
+    const f = firm();
+    let borc = 0, tahsilat = 0;
+    f.transactions.forEach(t => {
+      if (t.customerId === customerId && (t.currency || 'TRY') === c) {
+        if (t.type === 'borc') borc += Number(t.amount) || 0;
+        else if (t.type === 'tahsilat') tahsilat += Number(t.amount) || 0;
+      }
+    });
+    return { borc, tahsilat, balance: borc - tahsilat };
+  }
+
+  function getTotals(cur) {
+    const c = cur || state.currency;
+    const f = firm();
+    let totalAlacak = 0, totalBorc = 0;
+    f.customers.forEach(cust => {
+      const b = getCustomerBalance(cust.id, c).balance;
+      if (b > 0) totalAlacak += b;
+      else if (b < 0) totalBorc += Math.abs(b);
+    });
+    let cashIn = 0, cashOut = 0;
+    f.cash.forEach(k => {
+      if ((k.currency || 'TRY') === c) {
+        if (k.type === 'in') cashIn += Number(k.amount) || 0;
+        else cashOut += Number(k.amount) || 0;
+      }
+    });
+    let satisTotal = 0, alisTotal = 0;
+    f.invoices.forEach(inv => {
+      if ((inv.currency || 'TRY') === c) {
+        if (inv.kind === 'satis') satisTotal += Number(inv.total) || 0;
+        else alisTotal += Number(inv.total) || 0;
+      }
+    });
+    // Also include direct debt/sales transactions not linked to invoice if needed, or compute net profit
+    const directSales = f.transactions
+      .filter(t => (t.currency || 'TRY') === c && t.type === 'borc' && !t.docNo)
+      .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+    const totalRevenue = satisTotal + directSales;
+    const netProfit = totalRevenue - alisTotal - cashOut;
+    return {
+      totalAlacak, totalBorc,
+      cashIn, cashOut, cashNet: cashIn - cashOut,
+      satisTotal, alisTotal, directSales, totalRevenue, netProfit
+    };
+  }
+
+  function calcKdv(baseSum, enabled, mode, rate) {
+    const sum = Number(baseSum) || 0;
+    const r = Number(rate) || 0;
+    if (!enabled || r <= 0) return { subtotal: sum, kdv: 0, total: sum };
+    if (mode === 'dahil') {
+      const sub = sum / (1 + r / 100);
+      return { subtotal: sub, kdv: sum - sub, total: sum };
+    } else {
+      const kdv = sum * (r / 100);
+      return { subtotal: sum, kdv: kdv, total: sum + kdv };
+    }
+  }
+
+  function getTxItems(t) {
+    if (Array.isArray(t.items) && t.items.length) return t.items;
+    if (t.docNo) {
+      const inv = firm().invoices.find(i => i.no === t.docNo);
+      if (inv && Array.isArray(inv.items) && inv.items.length) return inv.items;
+    }
+    return null;
+  }
+
+  // Clock Renderer
+  function renderClockHTML() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    const daysShort = ['PAZ', 'PZT', 'SAL', 'ÇAR', 'PER', 'CUM', 'CMT'];
+    const daysLong = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+    const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    const dStr = `${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;
+    const fullDate = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} ${daysLong[now.getDay()]}`;
+    const idx = ((state.clockIndex % CLOCK_NAMES.length) + CLOCK_NAMES.length) % CLOCK_NAMES.length;
+    const tot = getTotals();
+
+    let cardClass = 'clock-card';
+    let inner = '';
+
+    if (idx === 0) {
+      inner = `<div style="font-size:24px;font-weight:900;letter-spacing:1.5px;font-variant-numeric:tabular-nums">${hh}:${mm}<span style="font-size:18px;opacity:0.65">:${ss}</span></div>
+        <div style="font-size:12px;color:var(--muted);font-weight:700">${esc(firm().name)} • ${daysShort[now.getDay()]}</div>`;
+    } else if (idx === 1) {
+      cardClass += ' style-lcd';
+      inner = `<div class="lcd-frame">
+          <div class="lcd-digits-wrap"><span class="lcd-ghost">88:88:88</span><span class="lcd-real">${hh}:${mm}:${ss}</span></div>
+          <div class="lcd-sub">${daysShort[now.getDay()]} &nbsp; ${dStr}</div>
+        </div>`;
+    } else if (idx === 2) {
+      cardClass += ' style-weather';
+      inner = `<div style="display:flex;align-items:center;justify-content:center;gap:14px">
+          <div style="font-size:34px">⛅</div>
+          <div style="text-align:left">
+            <div style="font-size:20px;font-weight:900;line-height:1">${hh}:${mm}</div>
+            <div style="font-size:12px;opacity:0.9;margin-top:3px">Gaziantep • 11°C Parçalı Bulutlu</div>
+          </div>
+        </div>`;
+    } else if (idx === 3) {
+      cardClass += ' style-market';
+      const eur = (state.usdRate * 1.07).toFixed(2).replace('.', ',');
+      const usd = Number(state.usdRate).toFixed(2).replace('.', ',');
+      inner = `<div style="font-size:24px;font-weight:900;font-family:monospace">${hh}:${mm}:${ss}</div>
+        <div style="display:flex;justify-content:center;gap:12px;margin-top:5px;font-size:12px;font-weight:700">
+          <span style="color:#69f0ae">USD ${usd}₺</span>
+          <span style="color:#80d8ff">EUR ${eur}₺</span>
+          <span style="color:#ffd54f">KASA ${fmtMoney(tot.cashNet)}</span>
+        </div>`;
+    } else if (idx === 4) {
+      cardClass += ' style-pulse';
+      inner = `<div style="font-size:24px;font-weight:900"><span class="heartbeat-dot"></span>${hh}:${mm}:${ss}</div>
+        <div style="font-size:12px;margin-top:4px;opacity:0.92">Kasa: <b>${fmtMoney(tot.cashNet)}</b> • Alacak: <b>${fmtMoney(tot.totalAlacak)}</b></div>`;
+    } else if (idx === 5) {
+      cardClass += ' style-flip';
+      inner = `<div class="flip-row">
+          <div class="flip-box">${hh}</div><span style="font-weight:900;font-size:22px;opacity:0.6">:</span>
+          <div class="flip-box">${mm}</div><span style="font-weight:900;font-size:22px;opacity:0.6">:</span>
+          <div class="flip-box" style="color:#f3c87b">${ss}</div>
+        </div>`;
+    } else if (idx === 6) {
+      const hAng = (now.getHours() % 12) * 30 + now.getMinutes() * 0.5;
+      const mAng = now.getMinutes() * 6;
+      const sAng = now.getSeconds() * 6;
+      inner = `<div style="display:flex;align-items:center;justify-content:center;gap:14px">
+        <svg width="48" height="48" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="#fff" stroke="#222" stroke-width="5"/>
+          <line x1="50" y1="50" x2="50" y2="24" stroke="#111" stroke-width="5" stroke-linecap="round" transform="rotate(${hAng} 50 50)"/>
+          <line x1="50" y1="50" x2="50" y2="14" stroke="#111" stroke-width="3.5" stroke-linecap="round" transform="rotate(${mAng} 50 50)"/>
+          <line x1="50" y1="56" x2="50" y2="14" stroke="#d32f2f" stroke-width="2" transform="rotate(${sAng} 50 50)"/>
+          <circle cx="50" cy="50" r="4" fill="#d32f2f"/>
+        </svg>
+        <div style="text-align:left">
+          <div style="font-size:22px;font-weight:900;font-variant-numeric:tabular-nums">${hh}:${mm}</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700">İSVİÇRE İSTASYON</div>
+        </div>
+      </div>`;
+    } else if (idx === 7) {
+      cardClass += ' style-neon';
+      inner = `<div class="neon-time">${hh}:${mm}:${ss}</div>`;
+    } else {
+      cardClass += ' style-gold';
+      inner = `<div class="gold-time">${hh}:${mm}:${ss}</div>
+        <div style="font-size:10.5px;color:#d8b365;letter-spacing:1.4px;margin-top:2px">${esc(firm().name)}</div>`;
+    }
+
+    return `<div class="${cardClass}" id="clockWidget">
+      <div class="clock-stage">
+        <button class="clock-nav" onclick="App.shiftClock(-1)" aria-label="Önceki Saat">◀</button>
+        <div class="clock-body" onclick="App.shiftClock(1)">
+          ${inner}
+          <div class="clock-label">${idx + 1} / ${CLOCK_NAMES.length} • ${CLOCK_NAMES[idx]}</div>
+        </div>
+        <button class="clock-nav" onclick="App.shiftClock(1)" aria-label="Sonraki Saat">▶</button>
+      </div>
+      <div class="clock-footer">
+        <span>${fullDate}</span>
+        <button class="usd-chip" onclick="App.editUsdRate()">$ ${Number(state.usdRate).toFixed(2).replace('.', ',')} ↻</button>
+      </div>
+    </div>`;
+  }
+
+  function tickClock() {
+    if (currentView !== 'home') return;
+    const el = document.getElementById('clockWidget');
+    if (el) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = renderClockHTML();
+      el.replaceWith(tmp.firstElementChild);
+    }
+  }
+  setInterval(tickClock, 1000);
+
+  // Header Updater
+  function updateHeader() {
+    const f = firm();
+    const back = document.getElementById('btnBack');
+    const logo = document.getElementById('hdrLogo');
+    const title = document.getElementById('hdrTitle');
+    const sub = document.getElementById('hdrSub');
+
+    if (currentView === 'home') {
+      back.style.display = 'none';
+      logo.style.display = 'flex';
+      logo.textContent = f.short || f.name.slice(0, 2).toUpperCase();
+      title.textContent = f.name + ' ▾';
+      sub.textContent = f.sub || 'Defter Muhasebe';
+    } else {
+      back.style.display = 'flex';
+      logo.style.display = 'none';
+      const map = {
+        cari: ['Cari Hesap', `${f.customers.length} Müşteri / Tedarikçi`],
+        ekstre: ['Cari Ekstre', (f.customers.find(c => c.id === activeCustomerId) || {}).name || 'Müşteri Detayı'],
+        fatura: ['Fatura (Satış & Alış)', `${curSym()} ${state.currency} Faturaları`],
+        kasa: ['KASA', 'Nakit Giriş / Çıkış & Masraflar'],
+        stok: ['Stok & Fiyat', `${f.products.length} Ürün`],
+        hareketler: ['Son Hareketler', 'Müşteri Odaklı Tarih Süzme'],
+        takvim: ['Takvim & Not', 'Müşteri Bazlı Hatırlatıcılar'],
+        karzarar: ['Kâr & Zarar', `${curSym()} ${state.currency} Finansal Özet`],
+        teklif: ['Teklif Hazırla', 'Görsel PDF Fiyat Teklifi Stüdyosu'],
+        settings: ['Ayarlar', 'Ölçek, Firma, KDV, API & Yedek']
+      };
+      const pair = map[currentView] || [f.name, ''];
+      title.textContent = pair[0];
+      sub.textContent = pair[1];
+    }
+  }
+
+  // Views
+  function renderHome() {
+    const f = firm();
+    const tot = getTotals();
+    const cur = state.currency;
+    const invCount = f.invoices.filter(i => (i.currency || 'TRY') === cur).length;
+    const movCount = f.transactions.filter(t => (t.currency || 'TRY') === cur).length + f.cash.filter(c => (c.currency || 'TRY') === cur).length;
+    const openNotes = f.notes.filter(n => !n.done).length;
+
+    return `
+      ${renderClockHTML()}
+      <div class="seg-toggle">
+        <button class="seg-btn ${cur === 'TRY' ? 'active' : ''}" onclick="App.setCurrency('TRY')">₺ TL Defteri</button>
+        <button class="seg-btn ${cur === 'USD' ? 'active' : ''}" onclick="App.setCurrency('USD')">$ USD Defteri</button>
+      </div>
+      <div class="quick-pills">
+        <button class="q-pill borc" onclick="App.openQuickTxModal('borc')">⚡ Hızlı Borç</button>
+        <button class="q-pill tahsilat" onclick="App.openQuickTxModal('tahsilat')">💰 Hızlı Tahsilat</button>
+        <button class="q-pill masraf" onclick="App.openCashModal('out')">💸 Hızlı Masraf</button>
+      </div>
+      <div class="hero-summary" onclick="App.navigate('cari')">
+        <div class="hero-summary-title">${f.customers.length} Müşteri</div>
+        <div class="hero-summary-sub">Alacak <span class="c-green">${fmtMoney(tot.totalAlacak)}</span> &nbsp;•&nbsp; Borç <span class="c-red">${fmtMoney(tot.totalBorc)}</span></div>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-tile" onclick="App.navigate('cari')">
+          <div class="tile-icon">👥</div>
+          <div class="tile-title">Cari Hesap</div>
+          <div class="tile-sub">Borç / Alacak</div>
+        </button>
+        <button class="menu-tile" onclick="App.navigate('fatura')">
+          <div class="tile-icon">🧾</div>
+          <div class="tile-title">Fatura</div>
+          <div class="tile-sub">Satış &amp; Alış (${invCount})</div>
+        </button>
+        <button class="menu-tile" onclick="App.navigate('kasa')">
+          <div class="tile-icon">💵</div>
+          <div class="tile-title">KASA</div>
+          <div class="tile-sub">${fmtMoney(tot.cashNet)}</div>
+        </button>
+        <button class="menu-tile" onclick="App.navigate('stok')">
+          <div class="tile-icon">📦</div>
+          <div class="tile-title">Stok &amp; Fiyat</div>
+          <div class="tile-sub">${f.products.length} ürün</div>
+        </button>
+        <button class="menu-tile" onclick="App.navigate('hareketler')">
+          <div class="tile-icon">📊</div>
+          <div class="tile-title">Son Hareketler</div>
+          <div class="tile-sub">${movCount} kayıt</div>
+        </button>
+        <button class="menu-tile" onclick="App.navigate('takvim')">
+          <div class="tile-icon">📅</div>
+          <div class="tile-title">Takvim &amp; Not</div>
+          <div class="tile-sub">${openNotes} hatırlatıcı</div>
+        </button>
+        <button class="menu-tile" onclick="App.navigate('karzarar')">
+          <div class="tile-icon">📈</div>
+          <div class="tile-title">Kâr &amp; Zarar</div>
+          <div class="tile-sub">${fmtMoney(tot.netProfit)}</div>
+        </button>
+        <button class="menu-tile" onclick="App.navigate('teklif')">
+          <div class="tile-icon">📝</div>
+          <div class="tile-title">Teklif Hazırla</div>
+          <div class="tile-sub">PDF Teklif</div>
+        </button>
+        <button class="menu-tile" onclick="App.navigate('settings')">
+          <div class="tile-icon">⚙️</div>
+          <div class="tile-title">Ayarlar</div>
+          <div class="tile-sub">Ölçek, KDV, API</div>
+        </button>
+      </div>
+      <div class="card">
+        <div class="card-title">ÖZET (${curSym()} ${cur})</div>
+        <div class="kv-row"><span>Gerçek Net Kâr</span><span class="kv-val ${tot.netProfit >= 0 ? 't-green' : 't-red'}">${fmtMoney(tot.netProfit)}</span></div>
+        <div class="kv-row"><span>İşletme Giderleri</span><span class="kv-val t-red">${fmtMoney(tot.cashOut)}</span></div>
+        <div class="kv-row"><span>Tahsilat (Nakit Giriş)</span><span class="kv-val t-green">${fmtMoney(tot.cashIn)}</span></div>
+      </div>
+    `;
+  }
+
+  function renderCari() {
+    const f = firm();
+    const q = searchQuery.trim().toLowerCase();
+    const list = f.customers.filter(c => !q || c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q));
+    return `
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="App.openCustomerModal()">+ Yeni Müşteri / Cari Ekle</button>
+      </div>
+      <div class="field">
+        <input class="input" type="search" value="${esc(searchQuery)}" placeholder="🔍 Müşteri veya telefon ara..." oninput="App.setCariSearch(this.value)">
+      </div>
+      ${list.length ? list.map(c => {
+        const st = getCustomerBalance(c.id);
+        const badge = st.balance > 0 ? '<span class="badge b-green">ALACAKLIYIZ</span>' : (st.balance < 0 ? '<span class="badge b-red">BORÇLUYUZ</span>' : '<span class="badge b-amber">HESAP KAPALI</span>');
+        return `<div class="item-card" style="cursor:pointer" onclick="App.openEkstre('${c.id}')">
+          <div class="item-top">
+            <div class="item-main">
+              <div class="item-customer">${esc(c.name)} ${badge}</div>
+              <div class="item-meta">${c.phone ? '📞 ' + esc(c.phone) : 'Telefon yok'}${c.note ? ' • ' + esc(c.note) : ''}</div>
+            </div>
+            <div class="item-amount ${st.balance > 0 ? 't-green' : (st.balance < 0 ? 't-red' : '')}">${fmtMoney(Math.abs(st.balance))}</div>
+          </div>
+        </div>`;
+      }).join('') : '<div class="empty-state">Kayıtlı cari bulunamadı.</div>'}
+    `;
+  }
+
+  function renderEkstre() {
+    const f = firm();
+    const c = f.customers.find(x => x.id === activeCustomerId);
+    if (!c) return '<div class="empty-state">Müşteri bulunamadı.</div>';
+    const cur = state.currency;
+    const allTx = f.transactions
+      .filter(t => t.customerId === c.id && (t.currency || 'TRY') === cur)
+      .sort((a, b) => (a.date + ' ' + (a.time || '00:00')).localeCompare(b.date + ' ' + (b.time || '00:00')));
+
+    let running = 0;
+    const withRunning = allTx.map(t => {
+      running += (t.type === 'borc' ? Number(t.amount) : -Number(t.amount));
+      return Object.assign({}, t, { runningBalance: running });
+    });
+
+    const filtered = withRunning.filter(t => {
+      if (ekstreFrom && t.date < ekstreFrom) return false;
+      if (ekstreTo && t.date > ekstreTo) return false;
+      if (ekstreSearch && !(t.desc || '').toLowerCase().includes(ekstreSearch.toLowerCase())) return false;
+      return true;
+    }).reverse();
+
+    const st = getCustomerBalance(c.id, cur);
+    const statusBadge = st.balance > 0
+      ? '<span class="badge b-green">ALACAKLIYIZ</span>'
+      : (st.balance < 0 ? '<span class="badge b-red">BORÇLUYUZ</span>' : '<span class="badge b-amber">HESAP KAPALI</span>');
+
+    return `
+      <div class="card">
+        <div class="item-top">
+          <div class="item-main">
+            <div class="item-customer" style="font-size:14.5px">${esc(c.name)} ${statusBadge}</div>
+            <div class="item-meta">
+              ${c.phone ? `<a href="tel:${esc(c.phone)}" style="color:var(--blue);font-weight:700;text-decoration:none">📞 ${esc(c.phone)}</a>` : 'Telefon eklenmemiş'}
+              ${c.note ? ' • ' + esc(c.note) : ''}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
+          <button class="btn btn-xs" onclick="App.openCustomerModal('${c.id}')">✏️ Düzenle</button>
+          <button class="btn btn-xs" onclick="App.openMergeCustomerModal('${c.id}')">🔗 Birleştir</button>
+          <button class="btn btn-xs" style="color:var(--red)" onclick="App.deleteCustomer('${c.id}')">🗑️ Sil</button>
+        </div>
+        <div class="ekstre-stats">
+          <div class="ekstre-stat">
+            <div class="ekstre-stat-lbl">Toplam Borç</div>
+            <div class="ekstre-stat-val t-red">${fmtMoney(st.borc)}</div>
+          </div>
+          <div class="ekstre-stat">
+            <div class="ekstre-stat-lbl">Tahsilat</div>
+            <div class="ekstre-stat-val t-green">${fmtMoney(st.tahsilat)}</div>
+          </div>
+          <div class="ekstre-stat">
+            <div class="ekstre-stat-lbl">Kalan Bakiye</div>
+            <div class="ekstre-stat-val ${st.balance > 0 ? 't-green' : (st.balance < 0 ? 't-red' : '')}">${fmtMoney(st.balance)}</div>
+          </div>
+        </div>
+        <div class="ekstre-actions-5">
+          <button class="ekstre-act-btn" onclick="App.openQuickTxModal('borc','${c.id}')"><span>⚡</span><span>Borç Yaz</span></button>
+          <button class="ekstre-act-btn" onclick="App.openQuickTxModal('tahsilat','${c.id}')"><span>💰</span><span>Tahsilat</span></button>
+          <button class="ekstre-act-btn" onclick="App.previewEkstreA4('${c.id}')"><span>👁️</span><span>A4 Önizle</span></button>
+          <button class="ekstre-act-btn" onclick="App.printEkstre('${c.id}')"><span>📄</span><span>PDF</span></button>
+          <button class="ekstre-act-btn" onclick="App.shareEkstreWhatsApp('${c.id}')"><span>💬</span><span>WhatsApp</span></button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:10px">
+        <div class="grid-2" style="margin-bottom:6px">
+          <input type="date" class="input" value="${esc(ekstreFrom)}" placeholder="Başlangıç" onchange="App.setEkstreFilter('from', this.value)">
+          <input type="date" class="input" value="${esc(ekstreTo)}" placeholder="Bitiş" onchange="App.setEkstreFilter('to', this.value)">
+        </div>
+        <input type="search" class="input" placeholder="🔍 Hareket açıklaması ara..." value="${esc(ekstreSearch)}" oninput="App.setEkstreFilter('q', this.value)">
+      </div>
+
+      <div class="card-title" style="padding-left:4px">HESAP HAREKETLERİ (${filtered.length})</div>
+      ${filtered.length ? filtered.map(t => {
+        const txItems = getTxItems(t);
+        const hasInv = !!(t.docNo && f.invoices.some(i => i.no === t.docNo));
+        const itemsHtml = txItems ? `<div style="margin-top:4px;padding:4px 6px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:11px">
+          ${txItems.map(it => `<div style="display:flex;justify-content:space-between;gap:6px;padding:1.5px 0">
+            <span style="font-weight:700;color:var(--text)">• ${esc(it.name)}</span>
+            <span style="color:var(--muted);white-space:nowrap">${it.qty} ad. • ${fmtMoney(it.qty * it.price, t.currency)}</span>
+          </div>`).join('')}
+        </div>` : '';
+        return `
+        <div class="item-card" ${hasInv ? `style="cursor:pointer" onclick="App.openLinkedInvoice('${esc(t.docNo)}')"` : ''}>
+          <div class="item-top">
+            <div class="item-main">
+              <div class="item-customer">
+                <span class="badge ${t.type === 'borc' ? 'b-red' : 'b-green'}">${t.type === 'borc' ? 'BORÇ / SATIŞ' : 'TAHSİLAT'}</span>
+                <span style="font-size:12.5px">${esc(txItems && t.docNo ? t.docNo : (t.desc || (t.type === 'borc' ? 'Borç kaydı' : 'Tahsilat')))}</span>
+                ${hasInv ? '<span class="badge b-blue">🧾 Faturayı Aç</span>' : ''}
+              </div>
+              <div class="item-meta">📅 ${fmtDateTR(t.date)} ${t.time || ''}</div>
+              ${itemsHtml}
+            </div>
+            <div class="item-amount ${t.type === 'borc' ? 't-red' : 't-green'}">${t.type === 'borc' ? '-' : '+'}${fmtMoney(t.amount)}</div>
+          </div>
+          <div class="item-bottom" onclick="event.stopPropagation()">
+            <span>Yürüyen Bakiye: <b style="color:var(--text)">${fmtMoney(t.runningBalance)}</b></span>
+            <span style="display:flex;gap:5px">
+              <button class="btn btn-xs" onclick="App.openEditTxModal('${t.id}')">✏️ Düzenle</button>
+              <button class="btn btn-xs" style="color:var(--red)" onclick="App.deleteTx('${t.id}')">🗑️ Sil</button>
+            </span>
+          </div>
+        </div>
+      `;
+      }).join('') : '<div class="empty-state">Bu filtrede hareket yok.</div>'}
+    `;
+  }
+
+  function renderFatura() {
+    const f = firm();
+    const cur = state.currency;
+    const list = f.invoices.filter(i => (i.currency || 'TRY') === cur).slice().reverse();
+    return `
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="App.openDocStudio('satis')">+ Satış Faturası</button>
+        <button class="btn btn-accent" onclick="App.openDocStudio('alis')">+ Alış Faturası</button>
+      </div>
+      <div class="card-title" style="padding-left:4px">KAYITLI FATURALAR (${list.length})</div>
+      ${list.length ? list.map(inv => `
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-main">
+              <div class="item-customer">
+                <span>${esc(inv.customerName)}</span>
+                <span class="badge ${inv.kind === 'satis' ? 'b-green' : 'b-amber'}">${inv.kind === 'satis' ? 'SATIŞ' : 'ALIŞ'}</span>
+              </div>
+              <div class="item-meta">${esc(inv.no)} • ${fmtDateTR(inv.date)}</div>
+            </div>
+            <div class="item-amount">${fmtMoney(inv.total, inv.currency)}</div>
+          </div>
+          <div class="item-bottom">
+            <span>${inv.kdvEnabled ? `KDV %${inv.kdvRate} ${inv.kdvMode === 'dahil' ? 'Dahil' : 'Hariç'}: ${fmtMoney(inv.kdvAmount, inv.currency)}` : 'KDV Yok'}</span>
+            <span style="display:flex;gap:5px">
+              <button class="btn btn-xs" onclick="App.previewDocA4('invoice','${inv.id}')">👁️ Önizle</button>
+              <button class="btn btn-xs" onclick="App.printDoc('invoice','${inv.id}')">📄 PDF</button>
+              <button class="btn btn-xs" style="color:var(--red)" onclick="App.deleteInvoice('${inv.id}')">🗑️</button>
+            </span>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state">Henüz fatura kesilmedi.</div>'}
+    `;
+  }
+
+  function renderKasa() {
+    const f = firm();
+    const cur = state.currency;
+    const tot = getTotals(cur);
+    const list = f.cash.filter(k => (k.currency || 'TRY') === cur).slice().reverse();
+    return `
+      <div class="hero-summary" style="cursor:default">
+        <div style="font-size:11px;opacity:0.78;letter-spacing:0.8px">KASA MEVCUDU</div>
+        <div style="font-size:20px;font-weight:900;margin:4px 0">${fmtMoney(tot.cashNet)}</div>
+        <div class="hero-summary-sub">Giriş: <span class="c-green">${fmtMoney(tot.cashIn)}</span> &nbsp;•&nbsp; Çıkış: <span class="c-red">${fmtMoney(tot.cashOut)}</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="App.openCashModal('in')">+ Nakit Giriş</button>
+        <button class="btn btn-red" onclick="App.openCashModal('out')">- Nakit Çıkış / Masraf</button>
+      </div>
+      <div class="card-title" style="padding-left:4px">KASA HAREKETLERİ (${list.length})</div>
+      ${list.length ? list.map(k => `
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-main">
+              <div class="item-customer">
+                <span>${esc(k.customerName || k.category || (k.type === 'in' ? 'Nakit Giriş' : 'Masraf'))}</span>
+                <span class="badge ${k.type === 'in' ? 'b-green' : 'b-red'}">${esc(k.category || (k.type === 'in' ? 'Giriş' : 'Çıkış'))}</span>
+              </div>
+              <div class="item-meta">${fmtDateTR(k.date)} ${k.time || ''}${k.desc ? ' • <span style="color:var(--text)">' + esc(k.desc) + '</span>' : ''}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+              <div class="item-amount ${k.type === 'in' ? 't-green' : 't-red'}">${k.type === 'in' ? '+' : '-'}${fmtMoney(k.amount, k.currency)}</div>
+              <button class="btn btn-xs" style="color:var(--red);padding:2px 5px" onclick="App.deleteCash('${k.id}')" title="Sil">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state">Kasa hareketi yok.</div>'}
+    `;
+  }
+
+  function renderStok() {
+    const f = firm();
+    const q = stockSearchQuery.trim().toLowerCase();
+    const list = f.products.filter(p => !q || p.name.toLowerCase().includes(q));
+    return `
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="App.openProductModal()">+ Yeni Ürün / Stok Ekle</button>
+      </div>
+      <div class="field">
+        <input class="input" type="search" value="${esc(stockSearchQuery)}" placeholder="🔍 Ürün / stok ara..." oninput="App.setStockSearch(this.value)">
+      </div>
+      ${list.length ? list.map(p => `
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-main">
+              <div class="item-customer">${esc(p.name)}</div>
+              <div class="item-meta">
+                <span>Stok: <b style="color:${p.stock <= 2 ? 'var(--red)' : 'var(--text)'}">${p.stock} Adet</b></span>
+                <span>• ${p.kdvEnabled ? `KDV %${p.kdvRate} ${p.kdvMode === 'dahil' ? 'Dahil' : 'Hariç'}` : 'KDV Yok'}</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+              <div class="item-amount">${fmtMoney(p.price, p.currency || state.currency)}</div>
+              <button class="btn btn-xs" onclick="App.openProductModal('${p.id}')" title="Düzenle">✏️</button>
+              <button class="btn btn-xs" style="color:var(--red)" onclick="App.deleteProduct('${p.id}')" title="Sil">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state">Ürün bulunamadı.</div>'}
+    `;
+  }
+
+  function renderHareketler() {
+    const f = firm();
+    const cur = state.currency;
+    const custMap = {};
+    f.customers.forEach(c => custMap[c.id] = c.name);
+
+    const unified = [];
+    f.transactions.filter(t => (t.currency || 'TRY') === cur).forEach(t => {
+      unified.push({
+        date: t.date, time: t.time || '00:00',
+        customerId: t.customerId || '',
+        docNo: t.docNo || '',
+        txItems: getTxItems(t),
+        title: custMap[t.customerId] || 'Müşteri',
+        typeKey: t.type === 'borc' ? 'borc' : 'tahsilat',
+        badge: t.type === 'borc' ? 'Borç / Satış' : 'Tahsilat',
+        badgeCls: t.type === 'borc' ? 'b-red' : 'b-green',
+        desc: t.desc || '',
+        sign: t.type === 'borc' ? -1 : 1,
+        amount: Number(t.amount) || 0
+      });
+    });
+    f.cash.filter(k => (k.currency || 'TRY') === cur).forEach(k => {
+      unified.push({
+        date: k.date, time: k.time || '00:00',
+        customerId: k.customerId || '',
+        title: k.customerName || k.category || 'Kasa',
+        typeKey: k.type === 'in' ? 'kasa_in' : 'masraf',
+        badge: k.type === 'in' ? 'Kasa Giriş' : 'Masraf / Çıkış',
+        badgeCls: k.type === 'in' ? 'b-green' : 'b-red',
+        desc: (k.category ? k.category + ' • ' : '') + (k.desc || ''),
+        sign: k.type === 'in' ? 1 : -1,
+        amount: Number(k.amount) || 0
+      });
+    });
+
+    const now = new Date();
+    const today = todayISO();
+    const d7 = new Date(now); d7.setDate(d7.getDate() - 7);
+    const iso7 = d7.toISOString().slice(0, 10);
+    const d30 = new Date(now); d30.setDate(d30.getDate() - 30);
+    const iso30 = d30.toISOString().slice(0, 10);
+    const monthPrefix = today.slice(0, 7);
+    const prevM = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    const prevMonthPrefix = `${prevM.getFullYear()}-${String(prevM.getMonth() + 1).padStart(2, '0')}`;
+    const q = movSearch.trim().toLowerCase();
+
+    const filtered = unified.filter(u => {
+      if (movFilter === 'today' && u.date !== today) return false;
+      if (movFilter === '7d' && u.date < iso7) return false;
+      if (movFilter === '30d' && u.date < iso30) return false;
+      if (movFilter === 'month' && !u.date.startsWith(monthPrefix)) return false;
+      if (movFilter === 'prev_month' && !u.date.startsWith(prevMonthPrefix)) return false;
+      if (movFrom && u.date < movFrom) return false;
+      if (movTo && u.date > movTo) return false;
+      if (movCustomer !== 'all') {
+        if (movCustomer === 'general' && u.customerId) return false;
+        if (movCustomer !== 'general' && u.customerId !== movCustomer) return false;
+      }
+      if (movType !== 'all') {
+        if (movType === 'tahsilat' && !(u.typeKey === 'tahsilat' || u.typeKey === 'kasa_in')) return false;
+        if (movType === 'borc' && u.typeKey !== 'borc') return false;
+        if (movType === 'masraf' && u.typeKey !== 'masraf') return false;
+      }
+      if (q && !(u.title.toLowerCase().includes(q) || u.desc.toLowerCase().includes(q) || u.badge.toLowerCase().includes(q))) return false;
+      return true;
+    }).sort((a, b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
+
+    const sumPlus = filtered.filter(x => x.sign > 0).reduce((s, x) => s + x.amount, 0);
+    const sumMinus = filtered.filter(x => x.sign < 0).reduce((s, x) => s + x.amount, 0);
+    const hasFilter = movFilter !== 'all' || movFrom || movTo || movCustomer !== 'all' || movType !== 'all' || q;
+
+    return `
+      <div class="card">
+        <div class="grid-2" style="margin-bottom:6px">
+          <div><label style="font-size:9.5px;font-weight:800;color:var(--muted)">FİRMA / CARİ</label>
+            <select class="input" onchange="App.setMovCustomer(this.value)">
+              <option value="all" ${movCustomer==='all'?'selected':''}>Tüm Firmalar</option>
+              <option value="general" ${movCustomer==='general'?'selected':''}>Genel / Masraf</option>
+              ${f.customers.map(c => `<option value="${c.id}" ${movCustomer===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div><label style="font-size:9.5px;font-weight:800;color:var(--muted)">İŞLEM TÜRÜ</label>
+            <select class="input" onchange="App.setMovType(this.value)">
+              <option value="all" ${movType==='all'?'selected':''}>Tüm İşlemler</option>
+              <option value="tahsilat" ${movType==='tahsilat'?'selected':''}>Tahsilat / Kasa Giriş</option>
+              <option value="borc" ${movType==='borc'?'selected':''}>Borç / Satış</option>
+              <option value="masraf" ${movType==='masraf'?'selected':''}>Masraf / Çıkış</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:6px">
+          <div><label style="font-size:9.5px;font-weight:800;color:var(--muted)">BAŞLANGIÇ</label><input type="date" class="input" value="${esc(movFrom || todayISO())}" onchange="App.setMovDate('from', this.value)"></div>
+          <div><label style="font-size:9.5px;font-weight:800;color:var(--muted)">BİTİŞ</label><input type="date" class="input" value="${esc(movTo || todayISO())}" onchange="App.setMovDate('to', this.value)"></div>
+        </div>
+        <div class="field" style="margin-bottom:6px">
+          <input type="search" class="input" value="${esc(movSearch)}" placeholder="🔍 Açıklama, fatura no veya kelime ara..." oninput="App.setMovSearch(this.value)">
+        </div>
+        <div class="chip-row">
+          <button class="chip ${movFilter==='all'?'active':''}" onclick="App.setMovFilter('all')">Tümü</button>
+          <button class="chip ${movFilter==='today'?'active':''}" onclick="App.setMovFilter('today')">Bugün</button>
+          <button class="chip ${movFilter==='7d'?'active':''}" onclick="App.setMovFilter('7d')">Son 7 Gün</button>
+          <button class="chip ${movFilter==='30d'?'active':''}" onclick="App.setMovFilter('30d')">Son 1 Ay</button>
+          <button class="chip ${movFilter==='month'?'active':''}" onclick="App.setMovFilter('month')">Bu Ay</button>
+          <button class="chip ${movFilter==='prev_month'?'active':''}" onclick="App.setMovFilter('prev_month')">Geçen Ay</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;padding-top:4px;border-top:1px dashed var(--border)">
+          <span>${filtered.length} kayıt${hasFilter ? ' <button class="btn btn-xs" style="margin-left:4px" onclick="App.resetMovFilters()">✕ Temizle</button>' : ''}</span>
+          <span class="t-green">+${fmtMoney(sumPlus)}</span>
+          <span class="t-red">-${fmtMoney(sumMinus)}</span>
+        </div>
+      </div>
+      ${filtered.length ? filtered.map(u => {
+        const hasInv = !!(u.docNo && f.invoices.some(i => i.no === u.docNo));
+        const itemsHtml = u.txItems ? `<div style="margin-top:3px;padding:3px 6px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:10.8px">
+          ${u.txItems.map(it => `<div style="display:flex;justify-content:space-between;gap:6px;padding:1px 0">
+            <span style="font-weight:700;color:var(--text)">• ${esc(it.name)}</span>
+            <span style="color:var(--muted);white-space:nowrap">${it.qty} ad. • ${fmtMoney(it.qty * it.price)}</span>
+          </div>`).join('')}
+        </div>` : '';
+        return `
+        <div class="item-card" ${hasInv ? `style="cursor:pointer" onclick="App.openLinkedInvoice('${esc(u.docNo)}')"` : ''}>
+          <div class="item-top">
+            <div class="item-main">
+              <div class="item-customer"><span>${esc(u.title)}</span><span class="badge ${u.badgeCls}">${u.badge}</span>${hasInv ? '<span class="badge b-blue">🧾 Fatura</span>' : ''}</div>
+              <div class="item-meta">${fmtDateTR(u.date)} ${u.time}${(!u.txItems && u.desc) ? ' • <span style="color:var(--text)">' + esc(u.desc) + '</span>' : (u.docNo ? ' • ' + esc(u.docNo) : '')}</div>
+              ${itemsHtml}
+            </div>
+            <div class="item-amount ${u.sign > 0 ? 't-green' : 't-red'}">${u.sign > 0 ? '+' : '-'}${fmtMoney(u.amount)}</div>
+          </div>
+        </div>
+      `;
+      }).join('') : '<div class="empty-state">Seçilen filtreye uygun hareket bulunamadı.</div>'}
+    `;
+  }
+
+  function renderTakvim() {
+    const f = firm();
+    const custMap = {};
+    f.customers.forEach(c => custMap[c.id] = c.name);
+    const list = f.notes.filter(n => {
+      if (noteCustomerFilter === 'all') return true;
+      if (noteCustomerFilter === 'general') return !n.customerId;
+      return n.customerId === noteCustomerFilter;
+    }).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+    return `
+      <div class="card">
+        <div class="grid-2" style="margin-bottom:8px">
+          <div><label style="font-size:10px;font-weight:800;color:var(--muted)">TARİH</label><input type="date" id="noteDate" class="input" value="${todayISO()}"></div>
+          <div><label style="font-size:10px;font-weight:800;color:var(--muted)">MÜŞTERİ / CARİ (OPSİYONEL)</label>
+            <select id="noteCustomer" class="input">
+              <option value="">Genel Not</option>
+              ${f.customers.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="field"><input type="text" id="noteText" class="input" placeholder="Hatırlatıcı not yazın..."></div>
+        <button class="btn btn-primary" style="width:100%" onclick="App.addNote()">+ Hatırlatıcı Ekle</button>
+      </div>
+
+      <div class="chip-row">
+        <button class="chip ${noteCustomerFilter==='all'?'active':''}" onclick="App.setNoteFilter('all')">Tüm Notlar (${f.notes.length})</button>
+        <button class="chip ${noteCustomerFilter==='general'?'active':''}" onclick="App.setNoteFilter('general')">Genel</button>
+        ${f.customers.map(c => `<button class="chip ${noteCustomerFilter===c.id?'active':''}" onclick="App.setNoteFilter('${c.id}')">${esc(c.name)}</button>`).join('')}
+      </div>
+
+      ${list.length ? list.map(n => `
+        <div class="item-card" style="opacity:${n.done ? 0.58 : 1}">
+          <div class="item-top" style="align-items:center">
+            <input type="checkbox" ${n.done ? 'checked' : ''} onchange="App.toggleNote('${n.id}')" style="width:19px;height:19px;accent-color:var(--header);flex-shrink:0">
+            <div class="item-main">
+              <div class="item-customer" style="font-size:14px;${n.done ? 'text-decoration:line-through' : ''}">
+                ${n.customerId && custMap[n.customerId] ? `<span class="badge b-blue">${esc(custMap[n.customerId])}</span>` : '<span class="badge b-amber">Genel</span>'}
+                <span>${esc(n.text)}</span>
+              </div>
+              <div class="item-meta">📅 ${fmtDateTR(n.date)}</div>
+            </div>
+            <button class="btn btn-xs" style="color:var(--red)" onclick="App.deleteNote('${n.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state">Bu filtrede not yok.</div>'}
+    `;
+  }
+
+  function renderKarZarar() {
+    const tot = getTotals();
+    const maxBar = Math.max(1, tot.totalRevenue, tot.alisTotal + tot.cashOut);
+    const revPct = Math.round((tot.totalRevenue / maxBar) * 100);
+    const expPct = Math.round(((tot.alisTotal + tot.cashOut) / maxBar) * 100);
+    return `
+      <div class="hero-summary" style="cursor:default">
+        <div style="font-size:11px;opacity:0.78;letter-spacing:0.8px">GERÇEK NET KÂR (${state.currency})</div>
+        <div style="font-size:22px;font-weight:900;margin:4px 0" class="${tot.netProfit >= 0 ? 'c-green' : 'c-red'}">${fmtMoney(tot.netProfit)}</div>
+      </div>
+      <div class="card">
+        <div class="card-title">GELİR / GİDER DENGESİ</div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px"><span>Toplam Satış &amp; Gelir</span><span class="t-green">${fmtMoney(tot.totalRevenue)}</span></div>
+          <div style="height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden"><div style="width:${revPct}%;height:100%;background:var(--green)"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px"><span>Alışlar + İşletme Giderleri</span><span class="t-red">${fmtMoney(tot.alisTotal + tot.cashOut)}</span></div>
+          <div style="height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden"><div style="width:${expPct}%;height:100%;background:var(--red)"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">DETAY DÖKÜMÜ</div>
+        <div class="kv-row"><span>Satış Faturaları</span><span class="kv-val t-green">${fmtMoney(tot.satisTotal)}</span></div>
+        <div class="kv-row"><span>Doğrudan Cari Satış / Borç</span><span class="kv-val t-green">${fmtMoney(tot.directSales)}</span></div>
+        <div class="kv-row"><span>Alış Faturaları</span><span class="kv-val t-red">-${fmtMoney(tot.alisTotal)}</span></div>
+        <div class="kv-row"><span>İşletme Masrafları (Kasa Çıkış)</span><span class="kv-val t-red">-${fmtMoney(tot.cashOut)}</span></div>
+        <div class="kv-row"><span>Tahsilatlar (Nakit Giriş)</span><span class="kv-val">${fmtMoney(tot.cashIn)}</span></div>
+      </div>
+    `;
+  }
+
+  function renderTeklif() {
+    const f = firm();
+    const cur = state.currency;
+    const list = f.quotes.filter(q => (q.currency || 'TRY') === cur).slice().reverse();
+    const statusMap = {
+      bekliyor: ['Bekliyor', 'b-amber'],
+      onaylandi: ['Onaylandı', 'b-green'],
+      reddedildi: ['Reddedildi', 'b-red']
+    };
+    return `
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="App.openDocStudio('teklif')">+ Yeni Görsel Fiyat Teklifi Oluştur</button>
+      </div>
+      <div class="card-title" style="padding-left:4px">KAYITLI TEKLİFLER (${list.length})</div>
+      ${list.length ? list.map(q => {
+        const st = statusMap[q.status || 'bekliyor'] || statusMap.bekliyor;
+        return `<div class="item-card">
+          <div class="item-top">
+            <div class="item-main">
+              <div class="item-customer">
+                <span>${esc(q.customerName)}</span>
+                <button class="badge ${st[1]}" style="border:none" onclick="App.cycleQuoteStatus('${q.id}')" title="Durumu değiştir">${st[0]} ↻</button>
+              </div>
+              <div class="item-meta">${esc(q.no)} • ${fmtDateTR(q.date)} • Geçerlilik: ${q.validDays || 15} Gün</div>
+            </div>
+            <div class="item-amount">${fmtMoney(q.total, q.currency)}</div>
+          </div>
+          <div class="item-bottom">
+            <span style="display:flex;gap:5px;flex-wrap:wrap">
+              <button class="btn btn-xs" onclick="App.openDocStudio('teklif','${q.id}')">✏️ Düzenle</button>
+              <button class="btn btn-xs" onclick="App.previewDocA4('quote','${q.id}')">👁️ A4 Önizle</button>
+              <button class="btn btn-xs" onclick="App.printDoc('quote','${q.id}')">📄 PDF</button>
+              <button class="btn btn-xs" onclick="App.shareQuoteWhatsApp('${q.id}')">💬 WhatsApp</button>
+              <button class="btn btn-xs" style="color:var(--green)" onclick="App.convertQuoteToInvoice('${q.id}')">✅ Faturaya Çevir</button>
+            </span>
+            <button class="btn btn-xs" style="color:var(--red)" onclick="App.deleteQuote('${q.id}')">🗑️</button>
+          </div>
+        </div>`;
+      }).join('') : '<div class="empty-state">Henüz fiyat teklifi oluşturulmadı.</div>'}
+    `;
+  }
+
+  function renderSettings() {
+    const f = firm();
+    return `
+      <div class="card">
+        <div class="card-title">TEMA SEÇİMİ (${THEMES.length} TEMA)</div>
+        <div class="chip-row" style="flex-wrap:wrap;margin-bottom:0">
+          ${THEMES.map(t => `<button class="chip ${state.theme===t?'active':''}" onclick="App.setTheme('${t}')">${THEME_LABELS[t]}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">CANLI 3x3 KUTU &amp; YAZI ÖNİZLEME</div>
+        <div class="menu-grid" style="margin-bottom:12px">
+          <div class="menu-tile"><div class="tile-icon">👥</div><div class="tile-title">Cari Hesap</div><div class="tile-sub">Borç / Alacak</div></div>
+          <div class="menu-tile"><div class="tile-icon">🧾</div><div class="tile-title">Fatura</div><div class="tile-sub">Satış &amp; Alış</div></div>
+          <div class="menu-tile"><div class="tile-icon">💵</div><div class="tile-title">KASA</div><div class="tile-sub">₺9.750,00</div></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13px;font-weight:800">
+          <span>Kutu Boyutu (Büyüdükçe Aralar Kapanır)</span>
+          <span id="scaleValLabel">%${state.tileScale}</span>
+        </div>
+        <input type="range" id="tileScaleRange" min="75" max="135" step="1" value="${state.tileScale}" style="width:100%;accent-color:var(--header)" oninput="App.setTileScale(this.value, false)">
+        <div class="btn-row" id="scalePresetBtns" style="margin-top:6px;margin-bottom:12px">
+          <button class="btn btn-xs ${state.tileScale==80?'btn-primary':''}" data-val="80" onclick="App.setTileScale(80, true)">Küçük</button>
+          <button class="btn btn-xs ${state.tileScale==100?'btn-primary':''}" data-val="100" onclick="App.setTileScale(100, true)">Normal</button>
+          <button class="btn btn-xs ${state.tileScale==118?'btn-primary':''}" data-val="118" onclick="App.setTileScale(118, true)">Büyük</button>
+          <button class="btn btn-xs ${state.tileScale==135?'btn-primary':''}" data-val="135" onclick="App.setTileScale(135, true)">Bitişik</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13px;font-weight:800">
+          <span>Kutu İçi Yazı &amp; İkon Boyutu</span>
+          <span id="fontScaleValLabel">%${state.tileFontScale}</span>
+        </div>
+        <input type="range" id="tileFontRange" min="85" max="140" step="1" value="${state.tileFontScale}" style="width:100%;accent-color:var(--header)" oninput="App.setTileFontScale(this.value, false)">
+        <div class="btn-row" id="fontPresetBtns" style="margin-top:6px;margin-bottom:0">
+          <button class="btn btn-xs ${state.tileFontScale==95?'btn-primary':''}" data-val="95" onclick="App.setTileFontScale(95, true)">İnce</button>
+          <button class="btn btn-xs ${state.tileFontScale==110?'btn-primary':''}" data-val="110" onclick="App.setTileFontScale(110, true)">Orta</button>
+          <button class="btn btn-xs ${state.tileFontScale==125?'btn-primary':''}" data-val="125" onclick="App.setTileFontScale(125, true)">İri</button>
+          <button class="btn btn-xs ${state.tileFontScale==138?'btn-primary':''}" data-val="138" onclick="App.setTileFontScale(138, true)">Çok İri</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">FİRMA BİLGİLERİ (${esc(f.name)})</div>
+        <div class="field"><label>Firma Adı</label><input class="input" id="setFirmName" value="${esc(f.name)}"></div>
+        <div class="grid-2">
+          <div class="field"><label>Kısa Logo (2 Harf)</label><input class="input" id="setFirmShort" maxlength="3" value="${esc(f.short)}"></div>
+          <div class="field"><label>Web / Alt Başlık</label><input class="input" id="setFirmSub" value="${esc(f.sub)}"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Telefon</label><input class="input" id="setFirmPhone" value="${esc(f.phone || '')}"></div>
+          <div class="field"><label>Adres / Şehir</label><input class="input" id="setFirmAddr" value="${esc(f.address || '')}"></div>
+        </div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn btn-primary" onclick="App.saveFirmSettings()">💾 Firma Bilgilerini Kaydet</button>
+          <button class="btn" onclick="App.openFirmModal()">🏢 Firma Değiştir / Ekle</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">KDV, DÖVİZ &amp; YAPAY ZEKA (GEMİNİ API)</div>
+        <div class="grid-2">
+          <div class="field"><label>Varsayılan KDV (%)</label>
+            <select class="input" id="setKdvRate">
+              <option value="1" ${state.defaultKdvRate==1?'selected':''}>%1</option>
+              <option value="10" ${state.defaultKdvRate==10?'selected':''}>%10</option>
+              <option value="20" ${state.defaultKdvRate==20?'selected':''}>%20</option>
+            </select>
+          </div>
+          <div class="field"><label>USD Kuru (₺)</label><input type="number" step="0.01" class="input" id="setUsdRate" value="${state.usdRate}"></div>
+        </div>
+        <div class="field"><label>Gemini API Anahtarı (İsteğe Bağlı)</label><input type="password" class="input" id="setGeminiKey" value="${esc(state.geminiApiKey || '')}" placeholder="AIza..."></div>
+        <div class="field"><label>Gemini Modeli</label>
+          <select class="input" id="setGeminiModel">
+            <option value="gemini-3-flash-preview" ${state.geminiModel==='gemini-3-flash-preview'?'selected':''}>gemini-3-flash-preview (Yeni - Önerilen)</option>
+            <option value="gemini-3-pro-preview" ${state.geminiModel==='gemini-3-pro-preview'?'selected':''}>gemini-3-pro-preview (Yeni - Pro)</option>
+            <option value="gemini-2.5-flash" ${state.geminiModel==='gemini-2.5-flash'?'selected':''}>gemini-2.5-flash</option>
+            <option value="gemini-2.5-pro" ${state.geminiModel==='gemini-2.5-pro'?'selected':''}>gemini-2.5-pro</option>
+            <option value="gemini-2.0-flash" ${state.geminiModel==='gemini-2.0-flash'?'selected':''}>gemini-2.0-flash</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="App.saveGeneralSettings()">💾 Ayarları Kaydet</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ÇEVRİMDIŞI YEDEKLEME &amp; KALICI KLASÖR</div>
+        <div class="field">
+          <label>Yedek Klasörü (Bir Kere Seç, Hep Oraya Yedeklesin)</label>
+          <div style="display:flex;gap:5px;align-items:center">
+            <input class="input" id="setBackupFolder" value="${esc(state.backupFolderName || 'DefterYedek')}" placeholder="DefterYedek" onchange="App.saveBackupFolder(this.value)">
+            <button class="btn btn-sm btn-primary" onclick="App.pickBackupDirectory()" title="Klasör Seç">📂 ${pickedDirHandle ? 'Değiştir' : 'Klasör Seç'}</button>
+            ${pickedDirHandle ? '<button class="btn btn-sm" style="color:var(--red)" onclick="App.clearBackupDirectory()" title="Klasörü Kaldır">✕</button>' : ''}
+          </div>
+          <div style="font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.35">
+            ${pickedDirHandle
+              ? '✅ Kayıtlı Klasör: <b>' + esc(pickedDirHandle.name) + '</b> — Üstteki 💾 veya aşağıdaki butona basınca hep buraya <b>tarih-saatli</b> yedek alır.'
+              : '💡 Bilgisayarda/destekleyen tarayıcıda <b>Klasör Seç</b> ile bir kez klasör belirle (hafızada kalır). APK içinde <b>Belgeler/' + esc(state.backupFolderName || 'DefterYedek') + '</b> klasörüne kaydeder.'}
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-accent" onclick="App.exportJSON()">💾 Tarih-Saat Yedek Al</button>
+          <button class="btn" onclick="App.shareBackupFile()">📤 Paylaş / Drive</button>
+          <button class="btn" onclick="document.getElementById('importJsonInput').click()">⬆️ Yedek Yükle</button>
+          <input type="file" id="importJsonInput" accept=".json" style="display:none" onchange="App.importJSON(this)">
+        </div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn" onclick="App.exportCSV()">📊 CSV Dışa Aktar</button>
+          <button class="btn" style="color:var(--red)" onclick="App.resetApp()">⚠️ Verileri Sıfırla</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function render() {
+    applyThemeAndScale();
+    updateHeader();
+    const view = document.getElementById('mainView');
+    const views = {
+      home: renderHome,
+      cari: renderCari,
+      ekstre: renderEkstre,
+      fatura: renderFatura,
+      kasa: renderKasa,
+      stok: renderStok,
+      hareketler: renderHareketler,
+      takvim: renderTakvim,
+      karzarar: renderKarZarar,
+      teklif: renderTeklif,
+      settings: renderSettings
+    };
+    view.innerHTML = (views[currentView] || renderHome)();
+  }
+
+  // Modal helpers
+  function openModal(html, center) {
+    const bd = document.getElementById('modalBackdrop');
+    const card = document.getElementById('modalCard');
+    bd.className = 'modal-backdrop open' + (center ? ' center' : '');
+    card.innerHTML = html;
+  }
+  function closeModal() {
+    document.getElementById('modalBackdrop').className = 'modal-backdrop';
+  }
+
+  // Doc Studio (Fatura & Teklif) with searchable stock dropdown & unchecked KDV by default
+  function renderCartItemsHTML() {
+    if (!cartState.items.length) return '<div style="font-size:12px;color:var(--muted);text-align:center;padding:8px">Henüz kalem eklenmedi.</div>';
+    return cartState.items.map((it, idx) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--border);font-size:13px">
+        <div><b>${esc(it.name)}</b><div style="font-size:11.5px;color:var(--muted)">${it.qty} × ${fmtMoney(it.price)}</div></div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <b>${fmtMoney(it.qty * it.price)}</b>
+          <button class="btn btn-xs" style="color:var(--red)" onclick="App.removeCartItem(${idx})">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function updateCartSummaryDOM() {
+    const listEl = document.getElementById('cartItemsBox');
+    if (listEl) listEl.innerHTML = renderCartItemsHTML();
+    const raw = cartState.items.reduce((s, it) => s + (Number(it.qty) * Number(it.price)), 0);
+    const calc = calcKdv(raw, cartState.kdvEnabled, cartState.kdvMode, cartState.kdvRate);
+    const kEl = document.getElementById('cartKdvVal');
+    const tEl = document.getElementById('cartTotalVal');
+    if (kEl) kEl.textContent = fmtMoney(calc.kdv);
+    if (tEl) tEl.textContent = fmtMoney(calc.total);
+    const ctrl = document.getElementById('docKdvControls');
+    if (ctrl) ctrl.style.display = cartState.kdvEnabled ? 'grid' : 'none';
+  }
+
+  function buildDocA4HTML(kind, doc) {
+    const f = firm();
+    const title = kind === 'quote' ? 'FİYAT TEKLİFİ' : (doc.kind === 'satis' ? 'SATIŞ FATURASI' : 'ALIŞ FATURASI');
+    return `<div class="a4-paper">
+      <div class="a4-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="display:inline-flex;width:30px;height:30px;border-radius:7px;background:#2b1e16;color:#f3c87b;align-items:center;justify-content:center;font-weight:900;font-size:12px">${esc(f.short)}</span>
+            <div>
+              <div style="font-size:15px;font-weight:900">${esc(f.name)}</div>
+              <div style="font-size:11px;color:#555">${esc(f.sub)} ${f.phone ? '• ' + esc(f.phone) : ''}</div>
+            </div>
+          </div>
+          ${f.address ? `<div style="font-size:11px;color:#666;margin-top:4px">${esc(f.address)}</div>` : ''}
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:14px;font-weight:900;color:#2b1e16">${title}</div>
+          <div style="font-size:11.5px;font-weight:700">${esc(doc.no)}</div>
+          <div style="font-size:11px;color:#555">Tarih: ${fmtDateTR(doc.date)}</div>
+          ${kind === 'quote' ? `<div style="font-size:11px;color:#555">Geçerlilik: ${doc.validDays || 15} Gün</div>` : ''}
+        </div>
+      </div>
+      <div style="margin-bottom:10px;padding:8px;background:#f8f5ef;border-radius:7px">
+        <div style="font-size:10px;color:#666;font-weight:800">SAYIN / FİRMA</div>
+        <div style="font-size:14px;font-weight:900">${esc(doc.customerName)}</div>
+      </div>
+      <table class="a4-table">
+        <thead><tr><th>Ürün / Hizmet</th><th class="num">Adet</th><th class="num">Birim</th><th class="num">Tutar</th></tr></thead>
+        <tbody>
+          ${(doc.items || []).map(it => `<tr>
+            <td>${esc(it.name)}</td>
+            <td class="num">${it.qty}</td>
+            <td class="num">${fmtMoney(it.price, doc.currency)}</td>
+            <td class="num"><b>${fmtMoney(it.qty * it.price, doc.currency)}</b></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <div style="margin-left:auto;max-width:230px;font-size:12.5px">
+        <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Ara Toplam:</span><span>${fmtMoney(doc.subtotal, doc.currency)}</span></div>
+        ${doc.kdvEnabled ? `<div style="display:flex;justify-content:space-between;padding:3px 0"><span>KDV (%${doc.kdvRate}):</span><span>${fmtMoney(doc.kdvAmount, doc.currency)}</span></div>` : ''}
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:2px solid #2b1e16;font-weight:900;font-size:14px"><span>GENEL TOPLAM:</span><span>${fmtMoney(doc.total, doc.currency)}</span></div>
+      </div>
+      ${doc.note ? `<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #ccc;font-size:11.5px;color:#444"><b>Not:</b> ${esc(doc.note)}</div>` : ''}
+    </div>`;
+  }
+
+  function buildEkstreA4HTML(customerId) {
+    const f = firm();
+    const c = f.customers.find(x => x.id === customerId);
+    if (!c) return '';
+    const cur = state.currency;
+    const txs = f.transactions
+      .filter(t => t.customerId === c.id && (t.currency || 'TRY') === cur)
+      .sort((a, b) => (a.date + ' ' + (a.time || '00:00')).localeCompare(b.date + ' ' + (b.time || '00:00')));
+    let run = 0;
+    const st = getCustomerBalance(c.id, cur);
+    return `<div class="a4-paper">
+      <div class="a4-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="display:inline-flex;width:30px;height:30px;border-radius:7px;background:#2b1e16;color:#f3c87b;align-items:center;justify-content:center;font-weight:900;font-size:12px">${esc(f.short)}</span>
+            <div>
+              <div style="font-size:15px;font-weight:900">${esc(f.name)}</div>
+              <div style="font-size:11px;color:#555">${esc(f.sub)} ${f.phone ? '• ' + esc(f.phone) : ''}</div>
+            </div>
+          </div>
+          ${f.address ? `<div style="font-size:11px;color:#666;margin-top:4px">${esc(f.address)}</div>` : ''}
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:14px;font-weight:900;color:#2b1e16">CARİ HESAP EKSTRESİ</div>
+          <div style="font-size:11px;color:#555">Tarih: ${fmtDateTR(todayISO())}</div>
+          <div style="font-size:11px;color:#555">Para Birimi: ${cur}</div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px;padding:8px;background:#f8f5ef;border-radius:7px">
+        <div style="font-size:10px;color:#666;font-weight:800">SAYIN / FİRMA</div>
+        <div style="font-size:14px;font-weight:900">${esc(c.name)}</div>
+        ${c.phone ? `<div style="font-size:11px;color:#555;margin-top:2px">Tel: ${esc(c.phone)}</div>` : ''}
+      </div>
+      <table class="a4-table">
+        <thead><tr><th>Tarih</th><th>Açıklama / Kalemler</th><th class="num">Borç</th><th class="num">Tahsilat</th><th class="num">Bakiye</th></tr></thead>
+        <tbody>
+          ${txs.map(t => {
+            run += (t.type === 'borc' ? Number(t.amount) : -Number(t.amount));
+            const txItems = getTxItems(t);
+            const descCell = txItems
+              ? `<div style="font-weight:800">${esc(t.docNo || 'Satış Faturası')}</div>` + txItems.map(it => `<div style="font-size:10px;color:#333;padding-left:4px">• ${esc(it.name)} (${it.qty} ad.) — ${fmtMoney(it.qty * it.price, cur)}</div>`).join('')
+              : esc(t.desc || '-');
+            return `<tr>
+              <td style="white-space:nowrap;vertical-align:top">${fmtDateTR(t.date)}</td>
+              <td style="vertical-align:top">${descCell}</td>
+              <td class="num" style="vertical-align:top">${t.type==='borc' ? fmtMoney(t.amount, cur) : '-'}</td>
+              <td class="num" style="vertical-align:top">${t.type==='tahsilat' ? fmtMoney(t.amount, cur) : '-'}</td>
+              <td class="num" style="vertical-align:top"><b>${fmtMoney(run, cur)}</b></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+      <div style="margin-left:auto;max-width:240px;font-size:12.5px;margin-top:8px">
+        <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Toplam Borç:</span><span>${fmtMoney(st.borc, cur)}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Toplam Tahsilat:</span><span>${fmtMoney(st.tahsilat, cur)}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:2px solid #2b1e16;font-weight:900;font-size:14px"><span>KALAN BAKİYE:</span><span>${fmtMoney(st.balance, cur)}</span></div>
+      </div>
+    </div>`;
+  }
+
+  // Offline Smart Command Parser + Gemini Integration
+  function parseLocalCommand(text) {
+    const raw = text.trim();
+    const low = raw.toLowerCase();
+    const numMatch = raw.match(/(\d+(?:[.,]\d+)?)/);
+    const amount = numMatch ? parseFloat(numMatch[1].replace(/\./g, '').replace(',', '.')) : 0;
+    const f = firm();
+
+    if (amount > 0) {
+      // Find matching customer
+      const matchedCust = f.customers.find(c => low.includes(c.name.toLowerCase()));
+      if (low.includes('masraf') || low.includes('gider') || low.includes('kargo') || low.includes('yemek') || low.includes('yakıt') || low.includes('mazot')) {
+        return {
+          kind: 'cash_out',
+          amount,
+          category: 'İşletme Gideri',
+          desc: raw,
+          summary: `Kasa Çıkışı (Masraf): ${fmtMoney(amount)} — "${raw}"`
+        };
+      }
+      if (low.includes('tahsilat') || low.includes('ödedi') || low.includes('aldım') || low.includes('giriş')) {
+        return {
+          kind: 'tx_tahsilat',
+          customerId: matchedCust ? matchedCust.id : (f.customers[0] ? f.customers[0].id : ''),
+          customerName: matchedCust ? matchedCust.name : (f.customers[0] ? f.customers[0].name : 'Genel'),
+          amount,
+          desc: raw,
+          summary: `Tahsilat (+Kasa): ${matchedCust ? matchedCust.name : (f.customers[0] ? f.customers[0].name : 'Genel')} — ${fmtMoney(amount)}`
+        };
+      }
+      if (low.includes('borç') || low.includes('borc') || low.includes('satış') || low.includes('satis') || matchedCust) {
+        return {
+          kind: 'tx_borc',
+          customerId: matchedCust ? matchedCust.id : (f.customers[0] ? f.customers[0].id : ''),
+          customerName: matchedCust ? matchedCust.name : (f.customers[0] ? f.customers[0].name : 'Genel'),
+          amount,
+          desc: raw,
+          summary: `Borç / Satış Yaz: ${matchedCust ? matchedCust.name : (f.customers[0] ? f.customers[0].name : 'Genel')} — ${fmtMoney(amount)}`
+        };
+      }
+    }
+    if (low.includes('not') || low.includes('hatırlat')) {
+      const matchedCust = f.customers.find(c => low.includes(c.name.toLowerCase()));
+      return {
+        kind: 'note',
+        customerId: matchedCust ? matchedCust.id : '',
+        text: raw,
+        summary: `Takvim Notu Ekle (${fmtDateTR(todayISO())}): "${raw}"`
+      };
+    }
+    return null;
+  }
+
+  function buildLiveContextForGemini() {
+    const f = firm();
+    const tot = getTotals();
+    const custs = f.customers.map(c => `${c.name}: bakiye ${fmtMoney(getCustomerBalance(c.id).balance)}`).join('; ');
+    return `Firma: ${f.name}, Para Birimi: ${state.currency}, Kasa: ${fmtMoney(tot.cashNet)}, Toplam Alacak: ${fmtMoney(tot.totalAlacak)}, Net Kâr: ${fmtMoney(tot.netProfit)}. Müşteriler: ${custs || 'yok'}.`;
+  }
+
+  function speakText(text) {
+    if (!state.aiVoiceEnabled || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const clean = String(text || '').replace(/[*_#`•]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      const utt = new SpeechSynthesisUtterance(clean);
+      utt.lang = 'tr-TR';
+      utt.rate = 1.02;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const trVoice = voices.find(v => (v.lang || '').toLowerCase().startsWith('tr'));
+      if (trVoice) utt.voice = trVoice;
+      window.speechSynthesis.speak(utt);
+    } catch (e) {}
+  }
+
+  async function askAiAssistant(promptText) {
+    const text = (promptText || '').trim();
+    if (!text) return;
+    state.aiHistory.push({ role: 'user', text });
+    const parsed = parseLocalCommand(text);
+    if (parsed) {
+      pendingAiAction = parsed;
+      state.aiHistory.push({ role: 'bot', text: 'Aşağıdaki işlemi onaylarsan hemen deftere işleyeceğim:', action: parsed });
+      saveState();
+      App.openAiModal();
+      speakText(parsed.summary + '. Onaylıyor musunuz?');
+      return;
+    }
+
+    if (state.geminiApiKey) {
+      state.aiHistory.push({ role: 'bot', text: '⏳ Gemini düşünüyor...' });
+      App.openAiModal();
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.geminiModel || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: `Sen ERTÜRK BİLGİSAYAR muhasebe asistanısın. Kısa ve net Türkçe yanıt ver.\nGüncel Veriler: ${buildLiveContextForGemini()}\nSoru: ${text}` }] }]
+          })
+        });
+        const data = await resp.json();
+        const reply = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text)
+          || (data.error && data.error.message) || 'Yanıt alınamadı.';
+        state.aiHistory[state.aiHistory.length - 1] = { role: 'bot', text: reply };
+        speakText(reply);
+      } catch (err) {
+        state.aiHistory[state.aiHistory.length - 1] = { role: 'bot', text: 'Bağlantı hatası: ' + err.message };
+      }
+      saveState();
+      App.openAiModal();
+    } else {
+      const tot = getTotals();
+      state.aiHistory.push({
+        role: 'bot',
+        text: `Güncel Özet (${state.currency}):\n• Kasa: ${fmtMoney(tot.cashNet)}\n• Toplam Alacak: ${fmtMoney(tot.totalAlacak)}\n• Gerçek Net Kâr: ${fmtMoney(tot.netProfit)}\n\nİşlem yaptırmak için örn: "SP Gıda 5000 tahsilat" veya "300 kargo masrafı" yazabilirsin. Serbest sohbet için Ayarlar'dan Gemini API anahtarı ekleyebilirsin.`
+      });
+      saveState();
+      App.openAiModal();
+      speakText(`Güncel özet. Kasa ${fmtMoney(tot.cashNet)}, toplam alacak ${fmtMoney(tot.totalAlacak)}, net kâr ${fmtMoney(tot.netProfit)}.`);
+    }
+  }
+
+  // Public API
+  window.App = {
+    navigate(view) {
+      currentView = view;
+      window.scrollTo(0, 0);
+      render();
+    },
+    goHome() {
+      if (currentView === 'ekstre') currentView = 'cari';
+      else currentView = 'home';
+      window.scrollTo(0, 0);
+      render();
+    },
+    onHeaderTitleClick() {
+      if (currentView === 'home') this.openFirmModal();
+    },
+    cycleTheme() {
+      const i = (THEMES.indexOf(state.theme) + 1) % THEMES.length;
+      state.theme = THEMES[i];
+      saveState();
+      applyThemeAndScale();
+      if (currentView === 'settings') render();
+      showToast('Tema: ' + (THEME_LABELS[state.theme] || state.theme));
+    },
+    setTheme(t) {
+      if (!THEMES.includes(t)) return;
+      state.theme = t;
+      saveState();
+      applyThemeAndScale();
+      render();
+      showToast('Tema: ' + (THEME_LABELS[t] || t));
+    },
+    shiftClock(delta) {
+      state.clockIndex = (state.clockIndex + delta + CLOCK_NAMES.length) % CLOCK_NAMES.length;
+      saveState();
+      render();
+    },
+    setCurrency(cur) {
+      state.currency = cur;
+      saveState();
+      render();
+    },
+    editUsdRate() {
+      const v = prompt('Güncel USD Kuru (₺):', String(state.usdRate));
+      if (v !== null && !isNaN(parseFloat(v.replace(',', '.')))) {
+        state.usdRate = parseFloat(v.replace(',', '.'));
+        saveState();
+        render();
+        showToast('USD kuru güncellendi');
+      }
+    },
+    setTileScale(val, fromBtn) {
+      state.tileScale = Math.max(75, Math.min(135, Number(val) || 100));
+      saveState();
+      applyThemeAndScale();
+      const lbl = document.getElementById('scaleValLabel');
+      if (lbl) lbl.textContent = '%' + state.tileScale;
+      const rng = document.getElementById('tileScaleRange');
+      if (fromBtn && rng) rng.value = state.tileScale;
+      const grp = document.getElementById('scalePresetBtns');
+      if (grp) grp.querySelectorAll('button').forEach(b => b.classList.toggle('btn-primary', Number(b.dataset.val) === state.tileScale));
+    },
+    setTileFontScale(val, fromBtn) {
+      state.tileFontScale = Math.max(85, Math.min(140, Number(val) || 110));
+      saveState();
+      applyThemeAndScale();
+      const lbl = document.getElementById('fontScaleValLabel');
+      if (lbl) lbl.textContent = '%' + state.tileFontScale;
+      const rng = document.getElementById('tileFontRange');
+      if (fromBtn && rng) rng.value = state.tileFontScale;
+      const grp = document.getElementById('fontPresetBtns');
+      if (grp) grp.querySelectorAll('button').forEach(b => b.classList.toggle('btn-primary', Number(b.dataset.val) === state.tileFontScale));
+    },
+
+    // Single-tap Quick Mic
+    triggerQuickMic() {
+      const bar = document.getElementById('quickCmdBar');
+      const inp = document.getElementById('quickCmdInput');
+      const st = document.getElementById('quickCmdStatus');
+      const btn = document.getElementById('btnQuickMic');
+
+      if (isListening && recognition) {
+        try { recognition.stop(); } catch (e) {}
+        return;
+      }
+
+      bar.classList.add('open');
+      inp.focus();
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        st.textContent = 'Tarayıcı ses tanımayı desteklemiyor — doğrudan yazıp gönderebilirsin.';
+        return;
+      }
+      try {
+        recognition = new SR();
+        recognition.lang = 'tr-TR';
+        recognition.interimResults = true;
+        recognition.continuous = false;
+
+        recognition.onstart = () => {
+          isListening = true;
+          btn.classList.add('mic-active');
+          st.textContent = '🎙️ Dinleniyor... Konuşun, susunca otomatik gönderilir.';
+        };
+        recognition.onresult = (e) => {
+          let txt = '';
+          for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+          inp.value = txt;
+          if (e.results[e.results.length - 1].isFinal && txt.trim()) {
+            setTimeout(() => App.submitQuickCmd(), 250);
+          }
+        };
+        recognition.onerror = () => {
+          isListening = false;
+          btn.classList.remove('mic-active');
+          st.textContent = 'Mikrofon erişilemedi (HTTPS/APK gerekir) — klavyeden yazabilirsin.';
+        };
+        recognition.onend = () => {
+          isListening = false;
+          btn.classList.remove('mic-active');
+        };
+        recognition.start();
+      } catch (e) {
+        st.textContent = 'Mikrofon başlatılamadı — doğrudan yazıp gönderebilirsin.';
+      }
+    },
+    closeQuickCmd() {
+      document.getElementById('quickCmdBar').classList.remove('open');
+      if (isListening && recognition) { try { recognition.stop(); } catch (e) {} }
+    },
+    submitQuickCmd() {
+      const inp = document.getElementById('quickCmdInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+      this.closeQuickCmd();
+      askAiAssistant(val);
+    },
+
+    // AI Modal
+    openAiModal() {
+      const slice = state.aiHistory.slice(-20);
+      const msgs = slice.map((m, idx) => {
+        let actHtml = '';
+        if (m.action && pendingAiAction === m.action) {
+          actHtml = `<div class="ai-confirm-card">
+            <div style="font-weight:800;font-size:12.5px;margin-bottom:6px">📌 ${esc(m.action.summary)}</div>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-xs btn-green" onclick="App.confirmAiAction()">✅ Onayla &amp; İşle</button>
+              <button class="btn btn-xs" onclick="App.cancelAiAction()">İptal</button>
+            </div>
+          </div>`;
+        }
+        const replay = m.role === 'bot' ? ` <button style="border:none;background:transparent;padding:0 3px;font-size:12px" onclick="App.replayAiMsg(${idx})" title="Sesli Dinle">🔊</button>` : '';
+        return `<div class="ai-msg ${m.role}">${esc(m.text)}${replay}${actHtml}</div>`;
+      }).join('');
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">🤖 Defter Asistanı</div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button class="btn btn-xs" onclick="App.toggleAiVoice()">${state.aiVoiceEnabled ? '🔊 Ses Açık' : '🔇 Ses Kapalı'}</button>
+            <button class="modal-x" onclick="App.closeModal()">✕</button>
+          </div>
+        </div>
+        <div class="ai-messages" id="aiMsgBox">${msgs}</div>
+        <div style="display:flex;gap:5px;align-items:center">
+          <button class="btn btn-sm" id="btnAiModalMic" onclick="App.startAiModalMic()" title="Sesle Sor">🎤</button>
+          <input class="input" id="aiPromptInput" placeholder="Konuş veya yaz..." onkeydown="if(event.key==='Enter') App.sendAiFromModal()">
+          <button class="btn btn-primary btn-sm" onclick="App.sendAiFromModal()">Gönder</button>
+        </div>
+      `);
+      const box = document.getElementById('aiMsgBox');
+      if (box) box.scrollTop = box.scrollHeight;
+    },
+    toggleAiVoice() {
+      state.aiVoiceEnabled = !state.aiVoiceEnabled;
+      if (!state.aiVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      saveState();
+      this.openAiModal();
+      showToast(state.aiVoiceEnabled ? 'Sesli yanıt açıldı' : 'Sesli yanıt kapatıldı');
+    },
+    replayAiMsg(sliceIdx) {
+      const slice = state.aiHistory.slice(-20);
+      const m = slice[sliceIdx];
+      if (m && m.text) {
+        const prev = state.aiVoiceEnabled;
+        state.aiVoiceEnabled = true;
+        speakText(m.text);
+        state.aiVoiceEnabled = prev;
+      }
+    },
+    startAiModalMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Tarayıcı ses tanımayı desteklemiyor');
+      const btn = document.getElementById('btnAiModalMic');
+      const inp = document.getElementById('aiPromptInput');
+      try {
+        const rec = new SR();
+        rec.lang = 'tr-TR';
+        rec.interimResults = true;
+        rec.onstart = () => { if (btn) btn.style.background = '#e13c3c'; };
+        rec.onresult = (e) => {
+          let txt = '';
+          for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+          if (inp) inp.value = txt;
+          if (e.results[e.results.length - 1].isFinal && txt.trim()) {
+            setTimeout(() => App.sendAiFromModal(), 250);
+          }
+        };
+        rec.onerror = () => { if (btn) btn.style.background = ''; showToast('Mikrofon izni/HTTPS gerekir'); };
+        rec.onend = () => { if (btn) btn.style.background = ''; };
+        rec.start();
+      } catch (e) {
+        showToast('Mikrofon başlatılamadı');
+      }
+    },
+    sendAiFromModal() {
+      const inp = document.getElementById('aiPromptInput');
+      if (!inp || !inp.value.trim()) return;
+      const q = inp.value.trim();
+      inp.value = '';
+      askAiAssistant(q);
+    },
+    confirmAiAction() {
+      const act = pendingAiAction;
+      if (!act) return;
+      const f = firm();
+      if (act.kind === 'cash_out') {
+        f.cash.push({ id: uid('cs'), type: 'out', amount: act.amount, currency: state.currency, category: act.category, customerName: act.category, desc: act.desc, date: todayISO(), time: nowTimeStr() });
+      } else if (act.kind === 'tx_tahsilat') {
+        f.transactions.push({ id: uid('tx'), customerId: act.customerId, type: 'tahsilat', amount: act.amount, currency: state.currency, date: todayISO(), time: nowTimeStr(), desc: act.desc });
+        f.cash.push({ id: uid('cs'), type: 'in', amount: act.amount, currency: state.currency, category: 'Tahsilat', customerId: act.customerId, customerName: act.customerName, desc: act.desc, date: todayISO(), time: nowTimeStr() });
+      } else if (act.kind === 'tx_borc') {
+        f.transactions.push({ id: uid('tx'), customerId: act.customerId, type: 'borc', amount: act.amount, currency: state.currency, date: todayISO(), time: nowTimeStr(), desc: act.desc });
+      } else if (act.kind === 'note') {
+        f.notes.push({ id: uid('nt'), date: todayISO(), customerId: act.customerId || '', text: act.text, done: false });
+      }
+      pendingAiAction = null;
+      state.aiHistory.push({ role: 'bot', text: '✅ İşlem deftere başarıyla işlendi!' });
+      saveState();
+      closeModal();
+      render();
+      showToast('Asistan işlemi kaydedildi');
+    },
+    cancelAiAction() {
+      pendingAiAction = null;
+      this.openAiModal();
+    },
+
+    // Firm Switcher
+    openFirmModal() {
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">🏢 Firma Yönetimi</div>
+          <button class="modal-x" onclick="App.closeModal()">✕</button>
+        </div>
+        ${state.firms.map(fm => `
+          <div class="item-card" style="cursor:pointer;border-color:${fm.id===state.activeFirmId?'var(--accent)':'var(--border)'}" onclick="App.switchFirm('${fm.id}')">
+            <div class="item-top">
+              <div class="item-main">
+                <div class="item-customer">${esc(fm.name)} ${fm.id===state.activeFirmId?'<span class="badge b-green">AKTİF</span>':''}</div>
+                <div class="item-meta">${esc(fm.sub || '')}</div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+        <div class="field" style="margin-top:10px"><label>Yeni Firma Adı</label><input class="input" id="newFirmName" placeholder="Örn: Şube 2"></div>
+        <button class="btn btn-primary" style="width:100%" onclick="App.addFirm()">+ Yeni Firma Ekle</button>
+      `, true);
+    },
+    switchFirm(id) {
+      state.activeFirmId = id;
+      saveState();
+      closeModal();
+      currentView = 'home';
+      render();
+      showToast('Firma değiştirildi');
+    },
+    addFirm() {
+      const inp = document.getElementById('newFirmName');
+      const name = inp ? inp.value.trim() : '';
+      if (!name) return;
+      const nf = {
+        id: uid('firm'), name: name.toUpperCase(), short: name.slice(0, 2).toUpperCase(),
+        sub: '', phone: '', address: '',
+        customers: [], products: [], transactions: [], cash: [], invoices: [], quotes: [], notes: []
+      };
+      state.firms.push(nf);
+      state.activeFirmId = nf.id;
+      saveState();
+      closeModal();
+      currentView = 'home';
+      render();
+      showToast('Yeni firma eklendi');
+    },
+
+    // Cari & Ekstre
+    setCariSearch(val) { searchQuery = val; render(); },
+    openEkstre(id) {
+      activeCustomerId = id;
+      ekstreSearch = ''; ekstreFrom = ''; ekstreTo = '';
+      this.navigate('ekstre');
+    },
+    setEkstreFilter(kind, val) {
+      if (kind === 'from') ekstreFrom = val;
+      if (kind === 'to') ekstreTo = val;
+      if (kind === 'q') ekstreSearch = val;
+      render();
+    },
+    openCustomerModal(editId) {
+      const f = firm();
+      const c = editId ? f.customers.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">${c ? '✏️ Cari Düzenle' : '👤 Yeni Müşteri / Cari'}</div>
+          <button class="modal-x" onclick="App.closeModal()">✕</button>
+        </div>
+        <div class="field"><label>Firma / Kişi Adı</label><input class="input" id="custName" value="${esc(c ? c.name : '')}" placeholder="Örn: ABC Halı"></div>
+        <div class="field"><label>Telefon</label><input class="input" id="custPhone" value="${esc(c ? c.phone : '')}" placeholder="05XX XXX XX XX"></div>
+        <div class="field"><label>Not</label><input class="input" id="custNote" value="${esc(c ? c.note : '')}" placeholder="Opsiyonel açıklama"></div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn" onclick="App.closeModal()">İptal</button>
+          <button class="btn btn-primary" onclick="App.saveCustomer('${editId || ''}')">Kaydet</button>
+        </div>
+      `, true);
+    },
+    saveCustomer(editId) {
+      const name = document.getElementById('custName').value.trim();
+      if (!name) return showToast('Lütfen müşteri adı girin');
+      const phone = document.getElementById('custPhone').value.trim();
+      const note = document.getElementById('custNote').value.trim();
+      const f = firm();
+      if (editId) {
+        const c = f.customers.find(x => x.id === editId);
+        if (c) { c.name = name; c.phone = phone; c.note = note; }
+      } else {
+        f.customers.push({ id: uid('cust'), name, phone, note, currency: state.currency });
+      }
+      saveState();
+      closeModal();
+      render();
+      showToast(editId ? 'Cari güncellendi' : 'Yeni cari eklendi');
+    },
+    deleteCustomer(id) {
+      if (!confirm('Bu cari hesabı ve hareketlerini silmek istiyor musunuz?')) return;
+      const f = firm();
+      const backup = JSON.parse(JSON.stringify(f));
+      f.customers = f.customers.filter(c => c.id !== id);
+      f.transactions = f.transactions.filter(t => t.customerId !== id);
+      saveState();
+      currentView = 'cari';
+      render();
+      showToast('Cari silindi', () => {
+        const idx = state.firms.findIndex(x => x.id === f.id);
+        if (idx >= 0) state.firms[idx] = backup;
+        saveState(); render();
+      });
+    },
+    openMergeCustomerModal(sourceId) {
+      const f = firm();
+      const src = f.customers.find(c => c.id === sourceId);
+      const others = f.customers.filter(c => c.id !== sourceId);
+      if (!others.length) return showToast('Birleştirilecek başka müşteri yok');
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">🔗 Cari Birleştir</div>
+          <button class="modal-x" onclick="App.closeModal()">✕</button>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:0"><b>${esc(src.name)}</b> carisinin tüm hareketleri seçtiğiniz hedef cariye aktarılacak ve bu kayıt silinecektir.</p>
+        <div class="field"><label>Hedef Cari</label>
+          <select class="input" id="mergeTargetId">
+            ${others.map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn" onclick="App.closeModal()">İptal</button>
+          <button class="btn btn-primary" onclick="App.confirmMergeCustomer('${sourceId}')">Birleştir</button>
+        </div>
+      `, true);
+    },
+    confirmMergeCustomer(sourceId) {
+      const targetId = document.getElementById('mergeTargetId').value;
+      const f = firm();
+      f.transactions.forEach(t => { if (t.customerId === sourceId) t.customerId = targetId; });
+      f.notes.forEach(n => { if (n.customerId === sourceId) n.customerId = targetId; });
+      f.customers = f.customers.filter(c => c.id !== sourceId);
+      activeCustomerId = targetId;
+      saveState();
+      closeModal();
+      render();
+      showToast('Cariler birleştirildi');
+    },
+
+    // Quick Borç / Tahsilat (KDV unchecked by default!)
+    openQuickTxModal(type, preCustId) {
+      const f = firm();
+      if (!f.customers.length) {
+        showToast('Önce en az 1 müşteri ekleyin');
+        this.openCustomerModal();
+        return;
+      }
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">${type === 'borc' ? '⚡ Borç / Satış Yaz' : '💰 Tahsilat Al'}</div>
+          <button class="modal-x" onclick="App.closeModal()">✕</button>
+        </div>
+        <div class="field"><label>Müşteri / Cari</label>
+          <select class="input" id="txCust">
+            ${f.customers.map(c => `<option value="${c.id}" ${c.id===preCustId?'selected':''}>${esc(c.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Tutar (${curSym()})</label><input type="number" step="0.01" class="input" id="txAmount" placeholder="0.00"></div>
+          <div class="field"><label>Tarih</label><input type="date" class="input" id="txDate" value="${todayISO()}"></div>
+        </div>
+        <div class="field"><label>Açıklama</label><input class="input" id="txDesc" placeholder="${type==='borc'?'Satış / hizmet açıklaması':'Nakit / havale tahsilat'}"></div>
+        ${type === 'borc' ? `
+          <div class="kdv-box">
+            <label class="kdv-check-row"><input type="checkbox" id="txKdvChk" onchange="document.getElementById('txKdvCtrls').style.display=this.checked?'grid':'none'"><span>KDV Uygula</span></label>
+            <div class="kdv-controls" id="txKdvCtrls" style="display:none">
+              <select class="input" id="txKdvMode"><option value="dahil">KDV Dahil</option><option value="haric">KDV Hariç</option></select>
+              <select class="input" id="txKdvRate">
+                <option value="1" ${state.defaultKdvRate==1?'selected':''}>%1</option>
+                <option value="10" ${state.defaultKdvRate==10?'selected':''}>%10</option>
+                <option value="20" ${state.defaultKdvRate==20?'selected':''}>%20</option>
+              </select>
+            </div>
+          </div>
+        ` : `<label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:10px"><input type="checkbox" id="txAddCash" checked style="width:17px;height:17px;accent-color:var(--green)"> Kasaya Nakit Giriş Olarak İşle</label>`}
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn" onclick="App.closeModal()">İptal</button>
+          <button class="btn ${type==='borc'?'btn-red':'btn-green'}" onclick="App.saveQuickTx('${type}')">Kaydet</button>
+        </div>
+      `, true);
+    },
+    saveQuickTx(type) {
+      const custId = document.getElementById('txCust').value;
+      let amount = parseFloat(document.getElementById('txAmount').value);
+      if (!amount || amount <= 0) return showToast('Geçerli bir tutar girin');
+      const date = document.getElementById('txDate').value || todayISO();
+      let desc = document.getElementById('txDesc').value.trim();
+      const f = firm();
+      const cust = f.customers.find(c => c.id === custId);
+
+      if (type === 'borc') {
+        const kdvOn = document.getElementById('txKdvChk') && document.getElementById('txKdvChk').checked;
+        if (kdvOn) {
+          const mode = document.getElementById('txKdvMode').value;
+          const rate = Number(document.getElementById('txKdvRate').value);
+          const calc = calcKdv(amount, true, mode, rate);
+          amount = calc.total;
+          desc = (desc ? desc + ' ' : '') + `(KDV %${rate} ${mode === 'dahil' ? 'Dahil' : 'Hariç'})`;
+        }
+      }
+
+      f.transactions.push({
+        id: uid('tx'), customerId: custId, type, amount, currency: state.currency,
+        date, time: nowTimeStr(), desc: desc || (type === 'borc' ? 'Borç kaydı' : 'Tahsilat')
+      });
+
+      if (type === 'tahsilat') {
+        const addCash = document.getElementById('txAddCash') && document.getElementById('txAddCash').checked;
+        if (addCash) {
+          f.cash.push({
+            id: uid('cs'), type: 'in', amount, currency: state.currency,
+            category: 'Tahsilat', customerId: custId, customerName: cust ? cust.name : 'Müşteri',
+            desc: desc || 'Tahsilat', date, time: nowTimeStr()
+          });
+        }
+      }
+      saveState();
+      closeModal();
+      render();
+      showToast(type === 'borc' ? 'Borç işlendi' : 'Tahsilat kaydedildi');
+    },
+    openEditTxModal(txId) {
+      const f = firm();
+      const t = f.transactions.find(x => x.id === txId);
+      if (!t) return;
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">✏️ Hareket Düzenle</div>
+          <button class="modal-x" onclick="App.closeModal()">✕</button>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Tutar (${curSym(t.currency)})</label><input type="number" step="0.01" class="input" id="edTxAmt" value="${t.amount}"></div>
+          <div class="field"><label>Tarih</label><input type="date" class="input" id="edTxDate" value="${t.date}"></div>
+        </div>
+        <div class="field"><label>Açıklama</label><input class="input" id="edTxDesc" value="${esc(t.desc || '')}"></div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn" onclick="App.closeModal()">İptal</button>
+          <button class="btn btn-primary" onclick="App.saveEditTx('${txId}')">Güncelle</button>
+        </div>
+      `, true);
+    },
+    saveEditTx(txId) {
+      const f = firm();
+      const t = f.transactions.find(x => x.id === txId);
+      if (!t) return;
+      const amt = parseFloat(document.getElementById('edTxAmt').value);
+      if (!amt || amt <= 0) return showToast('Geçerli tutar girin');
+      t.amount = amt;
+      t.date = document.getElementById('edTxDate').value || t.date;
+      t.desc = document.getElementById('edTxDesc').value.trim();
+      saveState();
+      closeModal();
+      render();
+      showToast('Hareket güncellendi');
+    },
+    deleteTx(txId) {
+      const f = firm();
+      const idx = f.transactions.findIndex(x => x.id === txId);
+      if (idx < 0) return;
+      const removed = f.transactions.splice(idx, 1)[0];
+      saveState();
+      render();
+      showToast('Hareket silindi', () => {
+        f.transactions.splice(idx, 0, removed);
+        saveState(); render();
+      });
+    },
+    previewEkstreA4(customerId) {
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">👁️ Cari Ekstre A4 Önizleme</div>
+          <button class="modal-x" onclick="App.closeModal()">✕</button>
+        </div>
+        ${buildEkstreA4HTML(customerId)}
+        <div class="btn-row" style="margin-top:10px;margin-bottom:0">
+          <button class="btn btn-primary" onclick="App.printEkstre('${customerId}')">📄 PDF / Yazdır</button>
+          <button class="btn btn-green" onclick="App.shareEkstreWhatsApp('${customerId}')">💬 WhatsApp</button>
+        </div>
+      `);
+    },
+    printEkstre(customerId) {
+      const pa = document.getElementById('printArea');
+      pa.innerHTML = buildEkstreA4HTML(customerId);
+      pa.style.display = 'block';
+      window.print();
+      setTimeout(() => { pa.style.display = 'none'; }, 400);
+    },
+    shareEkstreWhatsApp(customerId) {
+      const f = firm();
+      const c = f.customers.find(x => x.id === customerId);
+      if (!c) return;
+      const st = getCustomerBalance(c.id);
+      const msg = `*${f.name} - Cari Hesap Özeti*\nSayın ${c.name},\nToplam Borç: ${fmtMoney(st.borc)}\nToplam Tahsilat: ${fmtMoney(st.tahsilat)}\n*Kalan Bakiye: ${fmtMoney(st.balance)}*`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+    },
+
+    // Cash
+    openCashModal(type) {
+      const f = firm();
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">${type === 'in' ? '+ Nakit Giriş' : '- Nakit Çıkış / Masraf'}</div>
+          <button class="modal-x" onclick="App.closeModal()">✕</button>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Tutar (${curSym()})</label><input type="number" step="0.01" class="input" id="csAmt" placeholder="0.00"></div>
+          <div class="field"><label>Tarih</label><input type="date" class="input" id="csDate" value="${todayISO()}"></div>
+        </div>
+        <div class="field"><label>Kategori</label>
+          <select class="input" id="csCat">
+            ${type === 'in'
+              ? '<option>Tahsilat</option><option>Nakit Satış</option><option>Diğer Giriş</option>'
+              : '<option>Kargo / Nakliye</option><option>Yemek / Mutfak</option><option>Yakıt / Ulaşım</option><option>Kira / Fatura</option><option>Personel</option><option>Diğer Masraf</option>'}
+          </select>
+        </div>
+        <div class="field"><label>İlgili Müşteri (Opsiyonel)</label>
+          <select class="input" id="csCust">
+            <option value="">Genel / Yok</option>
+            ${f.customers.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Açıklama</label><input class="input" id="csDesc" placeholder="Kısa açıklama"></div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn" onclick="App.closeModal()">İptal</button>
+          <button class="btn ${type==='in'?'btn-green':'btn-red'}" onclick="App.saveCash('${type}')">Kaydet</button>
+        </div>
+      `, true);
+    },
+    saveCash(type) {
+      const amt = parseFloat(document.getElementById('csAmt').value);
+      if (!amt || amt <= 0) return showToast('Geçerli tutar girin');
+      const date = document.getElementById('csDate').value || todayISO();
+      const category = document.getElementById('csCat').value;
+      const custId = document.getElementById('csCust').value;
+      const desc = document.getElementById('csDesc').value.trim();
+      const f = firm();
+      const cust = f.customers.find(c => c.id === custId);
+      f.cash.push({
+        id: uid('cs'), type, amount: amt, currency: state.currency,
+        category, customerId: custId, customerName: cust ? cust.name : category,
+        desc, date, time: nowTimeStr()
+      });
+      saveState();
+      closeModal();
+      render();
+      showToast('Kasa kaydı eklendi');
+    },
+    deleteCash(id) {
+      const f = firm();
+      const idx = f.cash.findIndex(k => k.id === id);
+      if (idx < 0) return;
+      const removed = f.cash.splice(idx, 1)[0];
+      saveState();
+      render();
+      showToast('Kasa kaydı silindi', () => { f.cash.splice(idx, 0, removed); saveState(); render(); });
+    },
+
+    // Stock / Products (KDV unchecked by default!)
+    setStockSearch(val) { stockSearchQuery = val; render(); },
+    openProductModal(editId) {
+      const f = firm();
+      const p = editId ? f.products.find(x => x.id === editId) : null;
+      const kdvOn = p ? !!p.kdvEnabled : false;
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">📦 ${p ? 'Ürün Düzenle' : 'Yeni Ürün / Stok'}</div>
+          <button class="modal-x" onclick="App.closeModal()">✕</button>
+        </div>
+        <div class="field"><label>Ürün Adı</label><input class="input" id="prdName" value="${esc(p ? p.name : '')}" placeholder="Örn: 259X Toner"></div>
+        <div class="grid-2">
+          <div class="field"><label>Stok Adedi</label><input type="number" class="input" id="prdStock" value="${p ? p.stock : 1}"></div>
+          <div class="field"><label>Satış Fiyatı (${curSym()})</label><input type="number" step="0.01" class="input" id="prdPrice" value="${p ? p.price : ''}" placeholder="0.00"></div>
+        </div>
+        <div class="kdv-box">
+          <label class="kdv-check-row">
+            <input type="checkbox" id="prdKdvChk" ${kdvOn ? 'checked' : ''} onchange="document.getElementById('prdKdvCtrls').style.display=this.checked?'grid':'none'">
+            <span>KDV Uygula</span>
+          </label>
+          <div class="kdv-controls" id="prdKdvCtrls" style="display:${kdvOn ? 'grid' : 'none'}">
+            <select class="input" id="prdKdvMode">
+              <option value="dahil" ${(!p || p.kdvMode==='dahil')?'selected':''}>KDV Dahil</option>
+              <option value="haric" ${(p && p.kdvMode==='haric')?'selected':''}>KDV Hariç</option>
+            </select>
+            <select class="input" id="prdKdvRate">
+              <option value="1" ${(p && p.kdvRate==1)?'selected':''}>%1</option>
+              <option value="10" ${(p && p.kdvRate==10)?'selected':''}>%10</option>
+              <option value="20" ${(!p || p.kdvRate==20)?'selected':''}>%20</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn" onclick="App.closeModal()">İptal</button>
+          <button class="btn btn-primary" onclick="App.saveProduct('${editId || ''}')">Kaydet</button>
+        </div>
+      `, true);
+    },
+    saveProduct(editId) {
+      const name = document.getElementById('prdName').value.trim();
+      if (!name) return showToast('Ürün adı girin');
+      const stock = Number(document.getElementById('prdStock').value) || 0;
+      const price = parseFloat(document.getElementById('prdPrice').value) || 0;
+      const kdvEnabled = document.getElementById('prdKdvChk').checked;
+      const kdvMode = document.getElementById('prdKdvMode').value;
+      const kdvRate = Number(document.getElementById('prdKdvRate').value) || 20;
+      const f = firm();
+      if (editId) {
+        const p = f.products.find(x => x.id === editId);
+        if (p) Object.assign(p, { name, stock, price, kdvEnabled, kdvMode, kdvRate });
+      } else {
+        f.products.push({ id: uid('prd'), name, stock, price, currency: state.currency, kdvEnabled, kdvMode, kdvRate });
+      }
+      saveState();
+      closeModal();
+      render();
+      showToast(editId ? 'Ürün güncellendi' : 'Ürün eklendi');
+    },
+    deleteProduct(id) {
+      const f = firm();
+      const idx = f.products.findIndex(p => p.id === id);
+      if (idx < 0) return;
+      const removed = f.products.splice(idx, 1)[0];
+      saveState();
+      render();
+      showToast('Ürün silindi', () => { f.products.splice(idx, 0, removed); saveState(); render(); });
+    },
+
+    // Doc Studio (Fatura & Görsel Teklif Stüdyosu — Yeni & Düzenle)
+    openDocStudio(mode, editId) {
+      const f = firm();
+      const existingQuote = (mode === 'teklif' && editId) ? f.quotes.find(x => x.id === editId) : null;
+      cartState = existingQuote
+        ? {
+            mode, editId,
+            items: (existingQuote.items || []).map(i => Object.assign({}, i)),
+            kdvEnabled: !!existingQuote.kdvEnabled,
+            kdvMode: existingQuote.kdvMode || 'dahil',
+            kdvRate: existingQuote.kdvRate || state.defaultKdvRate || 20
+          }
+        : { mode, editId: '', items: [], kdvEnabled: false, kdvMode: 'dahil', kdvRate: state.defaultKdvRate || 20 };
+
+      const title = existingQuote
+        ? `✏️ Teklif Düzenle (${existingQuote.no})`
+        : (mode === 'teklif' ? '📝 Görsel Fiyat Teklifi Stüdyosu' : (mode === 'satis' ? '🧾 Yeni Satış Faturası' : '🧾 Yeni Alış Faturası'));
+
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">${title}</div>
+          <button class="modal-x" onclick="App.closeModal()">✕</button>
+        </div>
+        ${mode === 'teklif' ? `
+          <div style="display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--header);color:var(--header-text);border-radius:11px;margin-bottom:10px">
+            <div class="logo-badge" style="width:32px;height:32px;font-size:12px">${esc(f.short)}</div>
+            <div style="font-size:12.5px"><b>${esc(f.name)}</b><div style="font-size:10.5px;opacity:0.8">${esc(f.sub)}</div></div>
+          </div>
+        ` : ''}
+        <div class="grid-2">
+          <div class="field"><label>Müşteri / Firma</label>
+            <select class="input" id="docCust">
+              ${f.customers.map(c => `<option value="${c.id}" ${existingQuote && existingQuote.customerId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+            </select>
+          </div>
+          ${mode === 'teklif'
+            ? `<div class="field"><label>Geçerlilik</label><select class="input" id="docValid">
+                <option value="7" ${existingQuote && existingQuote.validDays==7?'selected':''}>7 Gün</option>
+                <option value="15" ${(!existingQuote || existingQuote.validDays==15)?'selected':''}>15 Gün</option>
+                <option value="30" ${existingQuote && existingQuote.validDays==30?'selected':''}>30 Gün</option>
+              </select></div>`
+            : `<div class="field"><label>Tarih</label><input type="date" class="input" id="docDate" value="${todayISO()}"></div>`}
+        </div>
+        <div class="card" style="padding:10px;background:var(--bg)">
+          <div class="card-title" style="margin-bottom:6px">KALEM EKLE (STOKTAN ARA VEYA YAZ)</div>
+          <div class="field stock-dropdown-wrap">
+            <input type="text" class="input" id="docItemName" placeholder="🔍 Ürün / hizmet adı yazın veya seçin..." onfocus="App.filterStockDropdown(this.value)" oninput="App.filterStockDropdown(this.value)" autocomplete="off">
+            <div class="stock-dropdown" id="stockDropdown"></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px">
+            <input type="number" class="input" id="docItemQty" value="1" min="1" placeholder="Adet">
+            <input type="number" step="0.01" class="input" id="docItemPrice" placeholder="Birim Fiyat">
+          </div>
+          <button class="btn btn-sm" style="width:100%" onclick="App.addCartItem()">+ Sepete Ekle</button>
+          <div id="cartItemsBox" style="margin-top:8px">${renderCartItemsHTML()}</div>
+        </div>
+        <div class="kdv-box">
+          <label class="kdv-check-row">
+            <input type="checkbox" id="docKdvChk" ${cartState.kdvEnabled?'checked':''} onchange="App.toggleDocKdv(this.checked)">
+            <span>KDV Uygula</span>
+          </label>
+          <div class="kdv-controls" id="docKdvControls" style="display:${cartState.kdvEnabled?'grid':'none'}">
+            <select class="input" id="docKdvMode" onchange="App.updateDocKdvParams()">
+              <option value="dahil" ${cartState.kdvMode==='dahil'?'selected':''}>KDV Dahil</option>
+              <option value="haric" ${cartState.kdvMode==='haric'?'selected':''}>KDV Hariç</option>
+            </select>
+            <select class="input" id="docKdvRate" onchange="App.updateDocKdvParams()">
+              <option value="1" ${cartState.kdvRate==1?'selected':''}>%1</option>
+              <option value="10" ${cartState.kdvRate==10?'selected':''}>%10</option>
+              <option value="20" ${cartState.kdvRate==20?'selected':''}>%20</option>
+            </select>
+          </div>
+          <div style="margin-top:8px;font-size:13px">
+            <div style="display:flex;justify-content:space-between"><span>KDV Tutarı:</span><b id="cartKdvVal">${fmtMoney(0)}</b></div>
+            <div style="display:flex;justify-content:space-between;font-size:15px;margin-top:3px"><span>GENEL TOPLAM:</span><b id="cartTotalVal">${fmtMoney(0)}</b></div>
+          </div>
+        </div>
+        ${mode === 'teklif' ? `<div class="field"><label>Teklif Notu</label><input class="input" id="docNote" value="${esc(existingQuote ? (existingQuote.note || '') : '')}" placeholder="Örn: Fiyatlara kurulum dahildir."></div>` : ''}
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn" onclick="App.closeModal()">İptal</button>
+          <button class="btn btn-primary" onclick="App.saveCartDoc()">💾 ${existingQuote ? 'Güncelle' : 'Kaydet'}</button>
+        </div>
+      `);
+      updateCartSummaryDOM();
+    },
+    filterStockDropdown(q) {
+      const dd = document.getElementById('stockDropdown');
+      if (!dd) return;
+      const f = firm();
+      const low = (q || '').trim().toLowerCase();
+      const matches = f.products.filter(p => !low || p.name.toLowerCase().includes(low));
+      if (!matches.length) {
+        dd.classList.remove('open');
+        return;
+      }
+      dd.innerHTML = matches.map(p => `
+        <div class="stock-opt" onmousedown="App.pickStockItem('${p.id}')">
+          <div>
+            <div class="stock-opt-name">${esc(p.name)}</div>
+            <div class="stock-opt-sub">Kalan Stok: ${p.stock} Adet</div>
+          </div>
+          <div class="stock-opt-price">${fmtMoney(p.price, p.currency || state.currency)}</div>
+        </div>
+      `).join('');
+      dd.classList.add('open');
+    },
+    pickStockItem(prdId) {
+      const f = firm();
+      const p = f.products.find(x => x.id === prdId);
+      if (!p) return;
+      document.getElementById('docItemName').value = p.name;
+      document.getElementById('docItemPrice').value = p.price;
+      const dd = document.getElementById('stockDropdown');
+      if (dd) dd.classList.remove('open');
+    },
+    addCartItem() {
+      const name = document.getElementById('docItemName').value.trim();
+      const qty = parseFloat(document.getElementById('docItemQty').value) || 1;
+      const price = parseFloat(document.getElementById('docItemPrice').value) || 0;
+      if (!name || price <= 0) return showToast('Ürün adı ve fiyat girin');
+      cartState.items.push({ name, qty, price });
+      document.getElementById('docItemName').value = '';
+      document.getElementById('docItemQty').value = '1';
+      document.getElementById('docItemPrice').value = '';
+      const dd = document.getElementById('stockDropdown');
+      if (dd) dd.classList.remove('open');
+      updateCartSummaryDOM();
+    },
+    removeCartItem(idx) {
+      cartState.items.splice(idx, 1);
+      updateCartSummaryDOM();
+    },
+    toggleDocKdv(checked) {
+      cartState.kdvEnabled = checked;
+      updateCartSummaryDOM();
+    },
+    updateDocKdvParams() {
+      cartState.kdvMode = document.getElementById('docKdvMode').value;
+      cartState.kdvRate = Number(document.getElementById('docKdvRate').value) || 20;
+      updateCartSummaryDOM();
+    },
+    saveCartDoc() {
+      if (!cartState.items.length) return showToast('En az 1 kalem ekleyin');
+      const f = firm();
+      const custId = document.getElementById('docCust').value;
+      const cust = f.customers.find(c => c.id === custId);
+      const raw = cartState.items.reduce((s, it) => s + (it.qty * it.price), 0);
+      const calc = calcKdv(raw, cartState.kdvEnabled, cartState.kdvMode, cartState.kdvRate);
+      const year = new Date().getFullYear();
+
+      if (cartState.mode === 'teklif') {
+        const validDays = Number(document.getElementById('docValid').value) || 15;
+        const noteVal = (document.getElementById('docNote') || {}).value || '';
+        if (cartState.editId) {
+          const ex = f.quotes.find(x => x.id === cartState.editId);
+          if (ex) {
+            Object.assign(ex, {
+              customerId: custId, customerName: cust ? cust.name : 'Müşteri',
+              validDays, items: cartState.items.slice(),
+              kdvEnabled: cartState.kdvEnabled, kdvMode: cartState.kdvMode, kdvRate: cartState.kdvRate,
+              subtotal: calc.subtotal, kdvAmount: calc.kdv, total: calc.total,
+              note: noteVal
+            });
+          }
+          showToast('Teklif güncellendi');
+        } else {
+          const no = `TK-${year}-${String(f.quotes.length + 1).padStart(3, '0')}`;
+          f.quotes.push({
+            id: uid('qt'), no, customerId: custId, customerName: cust ? cust.name : 'Müşteri',
+            date: todayISO(), validDays,
+            currency: state.currency, items: cartState.items.slice(),
+            kdvEnabled: cartState.kdvEnabled, kdvMode: cartState.kdvMode, kdvRate: cartState.kdvRate,
+            subtotal: calc.subtotal, kdvAmount: calc.kdv, total: calc.total,
+            note: noteVal,
+            status: 'bekliyor'
+          });
+          showToast('Teklif oluşturuldu');
+        }
+      } else {
+        const prefix = cartState.mode === 'satis' ? 'SF' : 'AF';
+        const no = `${prefix}-${year}-${String(f.invoices.length + 1).padStart(3, '0')}`;
+        const date = (document.getElementById('docDate') || {}).value || todayISO();
+        f.invoices.push({
+          id: uid('inv'), kind: cartState.mode, no, customerId: custId, customerName: cust ? cust.name : 'Müşteri',
+          date, currency: state.currency, items: cartState.items.slice(),
+          kdvEnabled: cartState.kdvEnabled, kdvMode: cartState.kdvMode, kdvRate: cartState.kdvRate,
+          subtotal: calc.subtotal, kdvAmount: calc.kdv, total: calc.total
+        });
+        if (cartState.mode === 'satis' && custId) {
+          f.transactions.push({
+            id: uid('tx'), customerId: custId, type: 'borc', amount: calc.total, currency: state.currency,
+            date, time: nowTimeStr(), docNo: no, items: cartState.items.slice(),
+            desc: `${no} • Satış Faturası`
+          });
+          // Decrement stock
+          cartState.items.forEach(it => {
+            const prd = f.products.find(p => p.name.toLowerCase() === it.name.toLowerCase());
+            if (prd) prd.stock = Math.max(0, prd.stock - it.qty);
+          });
+        }
+        showToast('Fatura kaydedildi');
+      }
+      saveState();
+      closeModal();
+      render();
+    },
+    openLinkedInvoice(docNo) {
+      const f = firm();
+      const inv = f.invoices.find(i => i.no === docNo);
+      if (!inv) return showToast('İlgili fatura bulunamadı');
+      this.previewDocA4('invoice', inv.id);
+    },
+    previewDocA4(kind, id) {
+      const f = firm();
+      const doc = kind === 'quote' ? f.quotes.find(x => x.id === id) : f.invoices.find(x => x.id === id);
+      if (!doc) return;
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">👁️ A4 Önizleme</div>
+          <button class="modal-x" onclick="App.closeModal()">✕</button>
+        </div>
+        ${buildDocA4HTML(kind, doc)}
+        <div class="btn-row" style="margin-top:10px;margin-bottom:0">
+          <button class="btn btn-primary" onclick="App.printDoc('${kind}','${id}')">📄 PDF / Yazdır</button>
+          ${kind==='quote' ? `<button class="btn btn-green" onclick="App.shareQuoteWhatsApp('${id}')">💬 WhatsApp</button>` : ''}
+        </div>
+      `);
+    },
+    printDoc(kind, id) {
+      const f = firm();
+      const doc = kind === 'quote' ? f.quotes.find(x => x.id === id) : f.invoices.find(x => x.id === id);
+      if (!doc) return;
+      const pa = document.getElementById('printArea');
+      pa.innerHTML = buildDocA4HTML(kind, doc);
+      pa.style.display = 'block';
+      window.print();
+      setTimeout(() => { pa.style.display = 'none'; }, 400);
+    },
+    deleteInvoice(id) {
+      const f = firm();
+      const idx = f.invoices.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const removed = f.invoices.splice(idx, 1)[0];
+      saveState(); render();
+      showToast('Fatura silindi', () => { f.invoices.splice(idx, 0, removed); saveState(); render(); });
+    },
+    cycleQuoteStatus(id) {
+      const f = firm();
+      const q = f.quotes.find(x => x.id === id);
+      if (!q) return;
+      const order = ['bekliyor', 'onaylandi', 'reddedildi'];
+      q.status = order[(order.indexOf(q.status || 'bekliyor') + 1) % order.length];
+      saveState(); render();
+    },
+    shareQuoteWhatsApp(id) {
+      const f = firm();
+      const q = f.quotes.find(x => x.id === id);
+      if (!q) return;
+      const lines = q.items.map(i => `• ${i.name} (${i.qty} adet): ${fmtMoney(i.qty * i.price, q.currency)}`).join('\n');
+      const msg = `*${f.name} - Fiyat Teklifi (${q.no})*\nSayın ${q.customerName},\n${lines}\n*Genel Toplam: ${fmtMoney(q.total, q.currency)}*`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+    },
+    convertQuoteToInvoice(id) {
+      const f = firm();
+      const q = f.quotes.find(x => x.id === id);
+      if (!q) return;
+      const no = `SF-${new Date().getFullYear()}-${String(f.invoices.length + 1).padStart(3, '0')}`;
+      f.invoices.push({
+        id: uid('inv'), kind: 'satis', no, customerId: q.customerId, customerName: q.customerName,
+        date: todayISO(), currency: q.currency, items: q.items.slice(),
+        kdvEnabled: q.kdvEnabled, kdvMode: q.kdvMode, kdvRate: q.kdvRate,
+        subtotal: q.subtotal, kdvAmount: q.kdvAmount, total: q.total
+      });
+      if (q.customerId) {
+        f.transactions.push({
+          id: uid('tx'), customerId: q.customerId, type: 'borc', amount: q.total, currency: q.currency,
+          date: todayISO(), time: nowTimeStr(), docNo: no, items: q.items.slice(),
+          desc: `${no} • Tekliften dönüştürüldü (${q.no})`
+        });
+      }
+      q.status = 'onaylandi';
+      saveState(); render();
+      showToast('Teklif satış faturasına dönüştürüldü');
+    },
+    deleteQuote(id) {
+      const f = firm();
+      const idx = f.quotes.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const removed = f.quotes.splice(idx, 1)[0];
+      saveState(); render();
+      showToast('Teklif silindi', () => { f.quotes.splice(idx, 0, removed); saveState(); render(); });
+    },
+
+    // Movements & Notes
+    setMovFilter(flt) { movFilter = flt; if (flt === 'all') { movFrom = ''; movTo = ''; } render(); },
+    setMovDate(which, val) { if (which === 'from') movFrom = val; else movTo = val; render(); },
+    setMovCustomer(val) { movCustomer = val; render(); },
+    setMovType(val) { movType = val; render(); },
+    setMovSearch(val) { movSearch = val; render(); },
+    resetMovFilters() { movFilter = 'all'; movFrom = ''; movTo = ''; movCustomer = 'all'; movType = 'all'; movSearch = ''; render(); },
+    setNoteFilter(flt) { noteCustomerFilter = flt; render(); },
+    addNote() {
+      const text = document.getElementById('noteText').value.trim();
+      if (!text) return showToast('Not metni yazın');
+      const date = document.getElementById('noteDate').value || todayISO();
+      const customerId = document.getElementById('noteCustomer').value || '';
+      firm().notes.push({ id: uid('nt'), date, customerId, text, done: false });
+      saveState(); render();
+      showToast('Hatırlatıcı eklendi');
+    },
+    toggleNote(id) {
+      const n = firm().notes.find(x => x.id === id);
+      if (n) { n.done = !n.done; saveState(); render(); }
+    },
+    deleteNote(id) {
+      const f = firm();
+      const idx = f.notes.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const removed = f.notes.splice(idx, 1)[0];
+      saveState(); render();
+      showToast('Not silindi', () => { f.notes.splice(idx, 0, removed); saveState(); render(); });
+    },
+
+    // Settings & Backup
+    saveFirmSettings() {
+      const f = firm();
+      f.name = document.getElementById('setFirmName').value.trim() || f.name;
+      f.short = document.getElementById('setFirmShort').value.trim().toUpperCase() || f.short;
+      f.sub = document.getElementById('setFirmSub').value.trim();
+      f.phone = document.getElementById('setFirmPhone').value.trim();
+      f.address = document.getElementById('setFirmAddr').value.trim();
+      saveState(); render();
+      showToast('Firma bilgileri kaydedildi');
+    },
+    saveGeneralSettings() {
+      state.defaultKdvRate = Number(document.getElementById('setKdvRate').value) || 20;
+      state.usdRate = parseFloat(document.getElementById('setUsdRate').value) || state.usdRate;
+      state.geminiApiKey = document.getElementById('setGeminiKey').value.trim();
+      state.geminiModel = document.getElementById('setGeminiModel').value;
+      saveState(); render();
+      showToast('Genel ayarlar kaydedildi');
+    },
+    buildBackupFileName() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const stamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
+      const fSlug = (firm().short || 'EB').replace(/[^a-zA-Z0-9_-]/g, '') || 'EB';
+      return `Defter-${fSlug}-${stamp}.json`;
+    },
+    saveBackupFolder(val) {
+      const clean = (val || 'DefterYedek').replace(/[^a-zA-Z0-9_-]/g, '') || 'DefterYedek';
+      state.backupFolderName = clean;
+      saveState();
+      render();
+      showToast('Yedek klasör adı kaydedildi: ' + clean);
+    },
+    async pickBackupDirectory() {
+      if (!window.showDirectoryPicker) {
+        showToast('Bu tarayıcı klasör seçiciyi desteklemiyor; APK Belgeler/' + (state.backupFolderName || 'DefterYedek') + ' yolunu kullanır');
+        return false;
+      }
+      try {
+        const handle = await window.showDirectoryPicker({ id: 'defter_backup', mode: 'readwrite' });
+        pickedDirHandle = handle;
+        try { await BackupDirStore.save(handle); } catch (e) {}
+        render();
+        showToast('Klasör kalıcı seçildi: ' + handle.name);
+        return true;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return false;
+        showToast('Klasör seçilemedi: ' + (e && e.message ? e.message : 'Hata'));
+        return false;
+      }
+    },
+    async clearBackupDirectory() {
+      pickedDirHandle = null;
+      try { await BackupDirStore.clear(); } catch (e) {}
+      render();
+      showToast('Kayıtlı yedek klasörü kaldırıldı');
+    },
+    quickBackup() {
+      this.exportJSON();
+    },
+    async exportJSON() {
+      const folder = (state.backupFolderName || 'DefterYedek').replace(/[^a-zA-Z0-9_-]/g, '') || 'DefterYedek';
+      const fileName = this.buildBackupFileName();
+      const jsonStr = JSON.stringify(state, null, 2);
+
+      // 1) If browser supports File System Access API and no folder is picked yet, ask once
+      if (!pickedDirHandle && window.showDirectoryPicker) {
+        try {
+          const saved = await BackupDirStore.load();
+          if (saved) pickedDirHandle = saved;
+        } catch (e) {}
+      }
+      if (!pickedDirHandle && window.showDirectoryPicker) {
+        const ok = await this.pickBackupDirectory();
+        if (!ok && !pickedDirHandle) {
+          // User cancelled directory picker: fall back to direct download
+        }
+      }
+
+      // 2) Write directly into the remembered folder
+      if (pickedDirHandle) {
+        try {
+          let perm = 'granted';
+          if (pickedDirHandle.queryPermission) {
+            perm = await pickedDirHandle.queryPermission({ mode: 'readwrite' });
+            if (perm !== 'granted' && pickedDirHandle.requestPermission) {
+              perm = await pickedDirHandle.requestPermission({ mode: 'readwrite' });
+            }
+          }
+          if (perm === 'granted') {
+            const fh = await pickedDirHandle.getFileHandle(fileName, { create: true });
+            const wr = await fh.createWritable();
+            await wr.write(jsonStr);
+            await wr.close();
+            showToast(`✅ Yedeklendi: ${pickedDirHandle.name}/${fileName}`);
+            return;
+          }
+        } catch (e) {
+          // If handle expired or failed, continue to fallback
+        }
+      }
+
+      // 3) Capacitor APK Filesystem plugin -> Belgeler/<folder>/<fileName>
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
+        try {
+          await window.Capacitor.Plugins.Filesystem.writeFile({
+            path: `${folder}/${fileName}`,
+            data: jsonStr,
+            directory: 'DOCUMENTS',
+            encoding: 'utf8',
+            recursive: true
+          });
+          showToast(`✅ APK Yedek: Belgeler/${folder}/${fileName}`);
+          return;
+        } catch (e) {}
+      }
+
+      // 4) Standard browser download fallback
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName;
+      a.click();
+      showToast('Tarih-saat yedeği indirildi: ' + fileName);
+    },
+    async shareBackupFile() {
+      const fileName = this.buildBackupFileName();
+      const jsonStr = JSON.stringify(state, null, 2);
+      try {
+        const file = new File([jsonStr], fileName, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: 'Defter Yedek', text: 'ERTÜRK BİLGİSAYAR Defter Yedeği', files: [file] });
+          showToast('Yedek paylaşıldı');
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+      this.exportJSON();
+    },
+    importJSON(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.firms) throw new Error('Geçersiz yedek dosyası');
+          state = Object.assign(defaultState(), parsed);
+          saveState();
+          currentView = 'home';
+          render();
+          showToast('Yedek başarıyla yüklendi');
+        } catch (e) {
+          showToast('Yedek okunamadı: ' + e.message);
+        }
+      };
+      reader.readAsText(file);
+    },
+    exportCSV() {
+      const f = firm();
+      const custMap = {};
+      f.customers.forEach(c => custMap[c.id] = c.name);
+      const rows = [['Tarih', 'Saat', 'Müşteri', 'Tür', 'Tutar', 'Para Birimi', 'Açıklama']];
+      f.transactions.forEach(t => {
+        rows.push([t.date, t.time || '', custMap[t.customerId] || '', t.type, t.amount, t.currency || 'TRY', (t.desc || '').replace(/;/g, ' ')]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `defter-hareketler-${todayISO()}.csv`;
+      a.click();
+      showToast('CSV indirildi');
+    },
+    resetApp() {
+      if (!confirm('Tüm veriler silinip başlangıç ayarlarına dönülecek. Emin misiniz?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      currentView = 'home';
+      render();
+      showToast('Uygulama sıfırlandı');
+    },
+    performUndo() {
+      if (typeof undoPayload === 'function') {
+        const fn = undoPayload;
+        undoPayload = null;
+        document.getElementById('toastBox').classList.remove('show');
+        fn();
+        showToast('İşlem geri alındı');
+      }
+    },
+    closeModal
+  };
+
+  restoreSavedBackupDir();
+  render();
+})();
+</script>
+</body>
+</html>
